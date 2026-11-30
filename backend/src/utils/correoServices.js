@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer';
-import conexion from '../conexion.js';
+import conexion from '../services/conexion.js';
 
 // Variables de entorno:
 //   SMTP_HOST, SMTP_PORT (587 por defecto), SMTP_SECURE ('true' para el puerto 465),
@@ -74,7 +74,7 @@ const urlMapa = (direccion) =>
 
 // cita: { correo_paciente, nombre_paciente, servicio, fecha 'AAAA-MM-DD', hora 'HH:mm',
 //         sede, direccion, odontologo }
-export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada = false) => {
+export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada = false, faltan5 = false) => {
     const fecha = fechaLegible(cita.fecha);
     const hora = horaLegible(cita.hora);
     const mapa = urlMapa(cita.direccion);
@@ -84,12 +84,14 @@ export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada
         ? 'Tu cita fue reagendada'
         : cancelada
         ? 'Tu cita fue cancelada'
+        : faltan5
+        ? 'Tu cita está a punto de comenzar'
         : 'Tu cita está agendada'
 
     const texto = [
         saludo,
         '',
-        reagendada ? 'Tu cita fue reagendada:' : cancelada ? 'Tu cita fue cancelada:' : 'Tu cita quedó agendada:',
+        reagendada ? 'Tu cita fue reagendada:' : cancelada ? 'Tu cita fue cancelada:' : faltan5 ? 'Tu cita está a punto de comenzar:' : 'Tu cita quedó agendada:',
         `• Servicio: ${cita.servicio}`,
         `• Fecha: ${fecha}`,
         `• Hora: ${hora}`,
@@ -109,7 +111,7 @@ export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada
 
     const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;">
-        <h2 style="color:#0f766e;margin:0 0 16px;">${reagendada ? 'Tu cita fue reagendada' : cancelada ? 'Tu cita fue cancelada' : 'Tu cita está agendada'}</h2>
+        <h2 style="color:#0f766e;margin:0 0 16px;">${reagendada ? 'Tu cita fue reagendada' : cancelada ? 'Tu cita fue cancelada' : faltan5 ? 'Tu cita está a punto de comenzar' : 'Tu cita está agendada'}</h2>
         <p style="color:#1e293b;font-size:15px;">${escaparHtml(saludo)}</p>
         <p style="color:#1e293b;font-size:15px;">Estos son los datos de tu cita:</p>
         <table style="border-collapse:collapse;margin:12px 0 20px;">
@@ -173,12 +175,12 @@ const obtenerDatosParaCorreo = async (idCita) => {
 
 // Manda al paciente un correo con los datos de su cita. Nunca lanza error: la cita ya está
 // guardada, y si el correo falla solo se registra en la consola.
-export const notificarCitaPorCorreo = async (idCita, reagendada = false, cancelada = false) => {
+export const notificarCitaPorCorreo = async (idCita, { reagendada = false, cancelada = false, faltan5 = false }) => {
     try {
         if (!correoConfigurado()) return; // sin SMTP configurado no se envía nada
         const datos = await obtenerDatosParaCorreo(idCita);
         if (!datos?.correo_paciente) return;
-        await enviarConfirmacionCita(datos, reagendada, cancelada);
+        await enviarConfirmacionCita(datos, reagendada, cancelada, faltan5);
     } catch (err) {
         console.error(`[correo] no se pudo enviar el correo de la cita ${idCita}: ${err.message}`);
     }

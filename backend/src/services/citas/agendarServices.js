@@ -1,5 +1,5 @@
 import conexion from '../conexion.js'; // la misma ruta que usas en los demás services
-import { correoConfigurado, enviarConfirmacionCita } from './correoServices.js';
+import { correoConfigurado, enviarConfirmacionCita } from '../../utils/correoServices.js';
 
 const errorHttp = (status, mensaje) => {
     const error = new Error(mensaje);

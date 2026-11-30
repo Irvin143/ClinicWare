@@ -1,6 +1,6 @@
 import * as agendarService from '../../services/citas/agendarServices.js';
 
-import  { notificarCitaPorCorreo } from '../../services/citas/correoServices.js';
+import  { notificarCitaPorCorreo } from '../../utils/correoServices.js';
 import { emitirPorCita } from '../../services/notificaciones/salaServices.js';
 
 const responderError = (res, err) => {

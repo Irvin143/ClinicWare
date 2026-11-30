@@ -6,7 +6,7 @@ import {
     reagendarCita,
 } from '../../services/citas/misCitasServices.js';
 import * as agendaPersonal from '../../services/citas/agendaPersonalServices.js';
-import  { notificarCitaPorCorreo } from '../../services/citas/correoServices.js';
+import  { notificarCitaPorCorreo } from '../../utils/correoServices.js';
 import { emitirPorCita } from '../../services/notificaciones/salaServices.js';
 
 const FECHA_ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -290,7 +290,7 @@ export const marcarLlegadaCita = async (req, res) => {
             enSala,
             idsClinica: alcance.idsClinica, // null = admin, sin restricción
         });
-        
+
         emitirPorCita(idCita).catch(console.error); // avisa en tiempo real
 
         res.json(resultado); // { id_cita, estado }

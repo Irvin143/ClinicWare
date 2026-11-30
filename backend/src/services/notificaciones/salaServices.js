@@ -1,4 +1,5 @@
-import conexion from '../conexion.js'; //
+import conexion from '../conexion.js'; 
+import { notificarCitaPorCorreo } from '../../utils/correoServices.js';
 import { emitir } from './salaEventos.js';
 // Fecha "de hoy" en la zona horaria de Culiacán
 const HOY = `(now() AT TIME ZONE 'America/Mazatlan')::date`;
@@ -214,7 +215,11 @@ export async function faltan5(idOdontologo) {
       RETURNING idcita`,
     [idOdontologo]
   );
+
   if (!rows[0]) throw new ErrorSala('Solo puedes avisar en una cita que está en consulta', 409);
+
+  await notificarCitaPorCorreo(rows[0].idcita, { faltan5: true }); 
+  
   return emitirPorCita(rows[0].idcita);
 }
 
