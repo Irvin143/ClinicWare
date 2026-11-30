@@ -57,9 +57,17 @@ const accionDoctor = (fn) => async (req, res) => {
   } catch (error) { responderError(res, error); }
 };
 
+export const llamarSiguiente = async (req, res) => {
+  try {
+    const idOdontologo = await sala.idOdontologoDeUsuario(req.usuario.sub);
+    const idsClinica = await sala.idsClinicaDeOdontologo(idOdontologo);
+    res.json(await sala.llamarSiguiente(idOdontologo, idsClinica));
+  } catch (error) {
+    responderError(res, error);
+  }
+};
 export const faltan5 = accionDoctor(sala.faltan5);
 export const terminar = accionDoctor(sala.terminar);
-export const llamarSiguiente = accionDoctor(sala.llamarSiguiente);
 export const iniciarConsulta = accionDoctor(sala.iniciarConsulta);
 export const noSePresento = accionDoctor(sala.noSePresento);
 export const estadoDoctor = accionDoctor(sala.estadoDoctor);
@@ -68,6 +76,7 @@ export const misClinicas = async (req, res) => {
   try {
     const alcance = await alcancePersonal(req.usuario);
 
+    
     res.json(await sala.clinicasDeAlcance(alcance.idsClinica));
   } catch (error) {
     responderError(res, error);

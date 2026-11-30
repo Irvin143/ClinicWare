@@ -1,4 +1,5 @@
 import { obtenerMiDia } from '../../services/citas/miDiaServices.js';
+import { idsClinicaDeOdontologo } from '../../services/notificaciones/salaServices.js';
 import { alcancePersonal } from './misCItas.controller.js';
 
 // Errores con .status (los que lanza errorHttp) se devuelven tal cual;
@@ -12,14 +13,14 @@ function responderError(res, error, contexto) {
     res.status(500).json({ error: 'Error interno. Intenta de nuevo.' });
 }
 
-// GET /citas/mi-dia
 export const miDia = async (req, res) => {
     try {
         const alcance = await alcancePersonal(req.usuario);
         if (alcance.idOdontologo == null) {
             return res.status(403).json({ error: 'Esta vista es solo para odontólogos' });
         }
-        res.json(await obtenerMiDia({ idOdontologo: alcance.idOdontologo }));
+        const idsClinica = await idsClinicaDeOdontologo(alcance.idOdontologo);
+        res.json(await obtenerMiDia({ idOdontologo: alcance.idOdontologo, idsClinica }));
     } catch (error) {
         responderError(res, error, 'miDia');
     }
