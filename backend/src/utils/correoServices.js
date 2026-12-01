@@ -74,19 +74,19 @@ const urlMapa = (direccion) =>
 
 // cita: { correo_paciente, nombre_paciente, servicio, fecha 'AAAA-MM-DD', hora 'HH:mm',
 //         sede, direccion, odontologo }
-export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada = false, faltan5 = false) => {
+export const enviarConfirmacionCita = async (cita, reagendada = false, cancelada = false, faltan5 = false ) => {
     const fecha = fechaLegible(cita.fecha);
     const hora = horaLegible(cita.hora);
     const mapa = urlMapa(cita.direccion);
     const saludo = cita.nombre_paciente ? `Hola ${cita.nombre_paciente},` : 'Hola,';
-
+    
     const asunto = reagendada
         ? 'Tu cita fue reagendada'
         : cancelada
         ? 'Tu cita fue cancelada'
         : faltan5
         ? 'Tu cita está a punto de comenzar'
-        : 'Tu cita está agendada'
+        : 'Tu cita está agenda'
 
     const texto = [
         saludo,

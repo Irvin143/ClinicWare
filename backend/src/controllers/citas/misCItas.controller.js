@@ -187,8 +187,7 @@ export const cancelarMiCita = async (req, res) => {
 
         const idPaciente = await obtenerIdPaciente(idUsuarioDe(req));
         const cita = await cancelarCita({ idCita, idPaciente });
-        await notificarCitaPorCorreo(idCita, false, true);
-        console.log('notificarCitaPorCorreo', idCita, false, true);
+        notificarCitaPorCorreo(idCita,{ cancelada: true });
 
         emitirPorCita(idCita).catch(console.error);
 
@@ -214,7 +213,7 @@ export const reagendarMiCita = async (req, res) => {
         if (esPersonal(req.usuario)) {
             const alcance = await alcancePersonal(req.usuario);
             const cita = await agendaPersonal.reagendarCitaPersonal({ idCita, fecha, hora, ...alcance });
-            await notificarCitaPorCorreo(idCita, true); 
+            await notificarCitaPorCorreo(idCita, { reagendada: true }); 
             return res.json(cita);
         }
 
@@ -222,8 +221,7 @@ export const reagendarMiCita = async (req, res) => {
         const idPaciente = await obtenerIdPaciente(idUsuarioDe(req));
         const cita = await reagendarCita({ idCita, idPaciente, fecha, hora });
 
-        await notificarCitaPorCorreo(cita.id_cita, true); // Se espera el correo antes de responder: en Vercel, el trabajo posterior a la respuesta puede cortarse. Esta función nunca lanza error.
-
+        notificarCitaPorCorreo(idCita, { reagendada: true });
         emitirPorCita(idCita).catch(console.error);
 
         res.json(cita);
@@ -254,7 +252,7 @@ export const cambiarEstadoCita = async (req, res) => {
         emitirPorCita(idCita).catch(console.error);
 
         if(estado === ESTADOS_CITA.cancelada || estado === ESTADOS_CITA.no_asistio) {
-            await notificarCitaPorCorreo(idCita, false, true);
+            notificarCitaPorCorreo(idCita, {cancelada: true});
         }
         
 

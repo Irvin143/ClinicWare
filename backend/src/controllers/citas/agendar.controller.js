@@ -218,9 +218,8 @@ export const crear = async (req, res) => {
             motivo,
             idTipo: idtipo != null ? Number(idtipo) : null,
         });
-        
-        emitirPorCita(idCita).catch(console.error);
-        await notificarCitaPorCorreo(cita.id_cita);
+
+        notificarCitaPorCorreo(cita.id_cita,{});
 
         res.status(201).json(cita);
     } catch (err) {

@@ -54,8 +54,10 @@ const esPasada = (c, ahoraMs) => c.fecha.getTime() < ahoraMs;
 const esAtenuada = (c, ahoraMs) => esCancelada(c) || esNoAsistio(c) || esPasada(c, ahoraMs);
 const prioridadCita = (c, ahoraMs) => {
   if (esCancelada(c)) return 3;
-  if (esAtenuada(c, ahoraMs)) return 2;
-  if (c.estado === 'Pendiente') return 0;
+  if (esNoAsistio(c) || esPasada(c, ahoraMs)) return 2;
+
+  if (['Pendiente', 'Llegada', 'En sala'].includes(c.estado)) return 0;
+
   return 1;
 };
 
