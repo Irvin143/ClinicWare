@@ -197,11 +197,9 @@ export const crearUrgencia = async ({ idPaciente, idSede, motivo, sintomas, hora
         esUrgencia: true, // crearCita se salta la lógica de disponibilidad
     });
 
-    // Aviso a la clínica y correo de la cita al paciente (ninguno lanza error)
-    await Promise.all([
-        avisarClinica({ idPaciente, idSede, motivo, sintomas, horaLlegada, cita }),
-        notificarCitaPorCorreo(cita.id_cita),
-    ]);
+    avisarClinica({ idPaciente, idSede, motivo, sintomas, horaLlegada, cita }).catch((err) =>
+        console.error(`[urgencias] no se pudo avisar a la clínica: ${err.message}`)
+    );
 
     return { ...cita, sede, odontologo: { nombre: NOMBRE_ODONTOLOGO_URGENCIA } };
 };

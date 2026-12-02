@@ -1,5 +1,6 @@
 import * as urgenciasService from '../../services/citas/urgenciasServices.js';
 import * as agendarService from '../../services/citas/agendarServices.js';
+import { notificarCitaPorCorreo } from '../../utils/correoServices.js';
 
 const responderError = (res, err) => {
     if (err.status) return res.status(err.status).json({ error: err.message });
@@ -66,6 +67,8 @@ export const crear = async (req, res) => {
             sintomas,
             horaLlegada: hora_llegada ?? null,
         });
+        
+        notificarCitaPorCorreo(urgencia.id_cita,{});
 
         res.status(201).json(urgencia);
     } catch (err) {
