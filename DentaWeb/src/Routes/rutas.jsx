@@ -27,6 +27,7 @@ import AgendaPage from "../modules/agenda/AgendaPage.jsx";
 import PantallaSala from '../modules/sala/pantallaSala.jsx'; // ajusta la ruta según dónde pusiste el archivo
 import MiDiaOdontologo from "../modules/catalogos/odontologos/MiDiaOdontologo.jsx";
 import PantallaSalaAcceso from "../modules/sala/pantallaSalaAcceso.jsx";
+import AyudaPage from "../modules/ayuda/AyudaPage.jsx";
 
 // dentro de <Routes>, junto a tus otras rutas:
 
@@ -70,6 +71,7 @@ export default function App() {
           <Route path="/tipos-cita" element={<TipoCitaPage />} />
           <Route path="/tipos-usuario" element={<TiposUsuarioPage />} />
           <Route path="/usuarios" element={<UsuariosPage />} />
+          <Route path="/ayuda" element={<AyudaPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

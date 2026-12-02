@@ -27,7 +27,8 @@ const navItems = [
   { path: '/tipos-usuario', label: 'Tipos de usuario', icon: IdCard },
   { path: '/usuarios', label: 'Usuarios', icon: UserCog },
   { path: '/mi-dia', label: 'Mi día', icon: UserCog },
-  { path: '/pantalla-sala', label: 'Pantalla de sala', icon: UserCog }
+  { path: '/pantalla-sala', label: 'Pantalla de sala', icon: UserCog },
+  { path: '/ayuda', label: 'Ayuda', icon: UserCog }
 ];
 
 function presentarPalabra(texto) {

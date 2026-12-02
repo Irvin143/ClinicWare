@@ -76,6 +76,9 @@ app.use('/api/citas', misCitasRoutes);
 import salaRoutes from './routes/notificaciones/sala.route.js';
 app.use('/api/sala', salaRoutes);
 
+import solicitudesCambio from './routes/ayuda/solicitudesCambio.route.js';
+app.use('/api/solicitudes-cambio', solicitudesCambio);
+
 app.use((err, req, res, next) => {
     if (err.status) {
         return res.status(err.status).json({ error: err.message });

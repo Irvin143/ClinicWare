@@ -468,3 +468,14 @@ export const salaApi = {
     return apiRequest("/api/sala/mis-clinicas", { method: "GET" });
   },
 };
+
+export const solicitudesCambioApi = {
+  // { odontologoActual: 'Dr. Juan Pérez' | null }
+  odontologoActual(options = {}) {
+    return apiRequest("/api/solicitudes-cambio/actual", { method: "GET", ...options });
+  },
+  
+  enviar(payload) {
+    return apiRequest("/api/solicitudes-cambio/", { method: "POST", body: payload });
+  },
+};

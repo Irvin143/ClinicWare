@@ -19,6 +19,7 @@ export const PERMISOS_RUTAS = {
     '/usuarios':         ['admin'],
     '/mi-dia':           ['odontologo'],
     '/pantalla-sala':    ['clinica'],
+    '/ayuda':             ['paciente'],
 };
 
 // Minúsculas, sin acentos y sin espacios sobrantes. Acepta strings u objetos { nombre }.
