@@ -6,3 +6,4 @@ backend/.env/
 .DS_Store
 .clinerules
 CLAUDE.md
+backend/esquema_actual.sql
