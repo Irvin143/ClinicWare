@@ -92,6 +92,17 @@ Desde `backend/`:
 pnpm dev       # Desarrollo con nodemon
 ```
 
+## API del expediente clínico
+
+`/api/expedientes`, para admin, clínica y odontólogo. Los campos clínicos se guardan cifrados (AES-256-GCM, `EXPEDIENTE_KEY`). La clínica solo lee, y solo las citas de su sede. El odontólogo lee el historial completo de sus pacientes y es el único que escribe.
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| GET | `/:idPaciente` | Paciente, expediente, antecedentes, alergias, citas `ATENDIDA` con su nota y metadatos de estudios |
+| PUT | `/:idPaciente` | `{ antecedentes_medicos, alergias }` (solo odontólogo con alcance) |
+| PUT | `/citas/:idCita/nota` | `{ diagnostico, tratamiento, observaciones }`; solo el odontólogo de la cita y si está `ATENDIDA` |
+| GET | `/estudios/:id` | `{ nombre, mime, contenido }` (base64) |
+
 ## Siguiente etapa
 
 - Incorporar pruebas automatizadas para autenticación, permisos, alcance de datos y contratos API.
