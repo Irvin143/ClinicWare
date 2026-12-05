@@ -79,6 +79,9 @@ app.use('/api/sala', salaRoutes);
 import solicitudesCambio from './routes/ayuda/solicitudesCambio.route.js';
 app.use('/api/solicitudes-cambio', solicitudesCambio);
 
+import expedienteRoutes from './routes/expediente/expedienteRutas.js';
+app.use('/api/expedientes', expedienteRoutes);
+
 app.use((err, req, res, next) => {
     if (err.status) {
         return res.status(err.status).json({ error: err.message });
