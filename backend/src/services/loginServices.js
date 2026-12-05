@@ -6,15 +6,19 @@ const SALT_ROUNDS = 12;
 const DUMMY_HASH = bcrypt.hashSync('dummy-password', SALT_ROUNDS);
 
 export async function registrarPaciente({
-    correo, contrasena, nombre, ape_pat, ape_mat, telefono, id_odontologo = null,
+    correo, contrasena, nombre, ape_pat, ape_mat, telefono, id_odontologo = null, id_clinica_alta = null,
 }) {
     const hash = await bcrypt.hash(contrasena, SALT_ROUNDS);
     const tel = telefono?.toString().trim() || null;
+    const args = [correo, hash, nombre, ape_pat, ape_mat, tel, id_odontologo];
+    // El 8.º argumento solo se manda si hay clínica: así el autorregistro funciona
+    // aunque la BD aún tenga la versión de 7 parámetros de la función.
+    if (id_clinica_alta != null) args.push(id_clinica_alta);
 
     try {
         const { rows } = await conexion.query(
-            'SELECT * FROM fn_registrar_paciente($1, $2, $3, $4, $5, $6, $7)',
-            [correo, hash, nombre, ape_pat, ape_mat, tel, id_odontologo]
+            `SELECT * FROM fn_registrar_paciente(${args.map((_, i) => `$${i + 1}`).join(', ')})`,
+            args
         );
         return rows[0];
     } catch (err) {

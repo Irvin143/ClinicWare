@@ -1,10 +1,11 @@
 import * as pacientesService from '../../services/catalogos/pacienteServices.js';
+import { alcancePersonal } from '../citas/misCItas.controller.js';
 
 export async function obtenerPacientes(req, res, next) {
     try {
-        const { sub, paquete } = req.usuario ?? {};
-        // 2. Llamar al service
-        const pacientes = await pacientesService.obtenerPacientes({ paquete, idUsuario: sub });
+        // Mismo alcance que el expediente: admin todo, clínica su sede, odontólogo sus pacientes
+        const alcance = await alcancePersonal(req.usuario);
+        const pacientes = await pacientesService.obtenerPacientes(alcance);
 
         // 3. Responder
         res.status(200).json({
@@ -116,6 +117,19 @@ export async function crearPaciente(req, res, next) {
         const ocupado = await conflictoTelefono(String(telefono).replace(/\D/g, ''));
         if (ocupado) return res.status(409).json({ error: ocupado });
 
+        // Cuenta de clínica: el paciente queda dado de alta en su sede. Admin/odontólogo: NULL.
+        // Con varias sedes, id_clinica es obligatorio y debe ser una de ellas.
+        const { idsClinica } = await alcancePersonal(req.usuario);
+        let idClinicaAlta = null;
+        if (idsClinica?.length === 1) {
+            idClinicaAlta = idsClinica[0];
+        } else if (idsClinica?.length > 1) {
+            idClinicaAlta = Number(req.body?.id_clinica);
+            if (!idsClinica.includes(idClinicaAlta)) {
+                return res.status(400).json({ error: 'Indica en id_clinica una de tus sedes' });
+            }
+        }
+
         const data = await loginServices.registrarPaciente({
         correo: correo.trim(),
         contrasena,
@@ -124,6 +138,7 @@ export async function crearPaciente(req, res, next) {
         ape_mat: ape_mat?.trim() || null,
         telefono: String(telefono).replace(/\D/g, ''),
         id_odontologo,
+        id_clinica_alta: idClinicaAlta,
         });
 
         res.status(201).json({ ...data, id_odontologo });

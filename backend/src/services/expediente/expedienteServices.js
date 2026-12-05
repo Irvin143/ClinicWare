@@ -18,25 +18,30 @@ const descifrarTexto = (buffer) => (buffer == null ? null : descifrar(buffer).to
    - clínica: la dio de alta, tiene cita en su sede o su odontólogo trabaja ahí
    ============================================================ */
 
+// Condición SQL "el paciente p está en el alcance". Única fuente de la regla: la usan
+// verificarAlcancePaciente y el catálogo de pacientes. Recibe los placeholders de
+// idOdontologo (int) e idsClinica (int[]), p. ej. condicionAlcance('$2', '$3').
+export const condicionAlcance = (pOdontologo, pClinicas) => `
+            CASE
+                WHEN ${pOdontologo}::int IS NOT NULL THEN
+                    p.idOdontologo = ${pOdontologo}::int
+                    OR EXISTS (SELECT 1 FROM citas c
+                               WHERE c.idPaciente = p.idPaciente AND c.idOdontologo = ${pOdontologo}::int)
+                WHEN ${pClinicas}::int[] IS NOT NULL THEN
+                    p.idClinica_alta = ANY(${pClinicas}::int[])
+                    OR EXISTS (SELECT 1 FROM citas c
+                               JOIN clinica_servicio cs ON cs.idClinica_servicio = c.idClinica_servicio
+                               WHERE c.idPaciente = p.idPaciente AND cs.idClinica = ANY(${pClinicas}::int[]))
+                    OR EXISTS (SELECT 1 FROM odontologo_clinica oc
+                               WHERE oc.idOdontologo = p.idOdontologo AND oc.activo
+                                 AND oc.idClinica = ANY(${pClinicas}::int[]))
+                ELSE true
+            END`;
+
 // Sin default para alcance: si falta, falla en vez de dar acceso total.
 export async function verificarAlcancePaciente(idPaciente, { idOdontologo = null, idsClinica = null }) {
     const { rows } = await conexion.query(
-        `SELECT
-            CASE
-                WHEN $2::int IS NOT NULL THEN
-                    p.idOdontologo = $2::int
-                    OR EXISTS (SELECT 1 FROM citas c
-                               WHERE c.idPaciente = p.idPaciente AND c.idOdontologo = $2::int)
-                WHEN $3::int[] IS NOT NULL THEN
-                    p.idClinica_alta = ANY($3::int[])
-                    OR EXISTS (SELECT 1 FROM citas c
-                               JOIN clinica_servicio cs ON cs.idClinica_servicio = c.idClinica_servicio
-                               WHERE c.idPaciente = p.idPaciente AND cs.idClinica = ANY($3::int[]))
-                    OR EXISTS (SELECT 1 FROM odontologo_clinica oc
-                               WHERE oc.idOdontologo = p.idOdontologo AND oc.activo
-                                 AND oc.idClinica = ANY($3::int[]))
-                ELSE true
-            END AS permitido
+        `SELECT ${condicionAlcance('$2', '$3')} AS permitido
          FROM pacientes p
          WHERE p.idPaciente = $1::int`,
         [idPaciente, idOdontologo, idsClinica]

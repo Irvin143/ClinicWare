@@ -1,9 +1,9 @@
 import conexion from "../conexion.js"; // ajusta a como exportas tu conexión real
+import { condicionAlcance } from "../expediente/expedienteServices.js";
 
-export const obtenerPacientes = async ({ paquete, idUsuario } = {}) => {
-    const esOdontologo = paquete === 'Odontologo';
-    console.log('obtenerPacientes: esOdontologo =', paquete, 'idUsuario =', idUsuario);
-
+// alcance = { idOdontologo, idsClinica } de alcancePersonal; admin = ambos null (ve todos).
+// Sin default: si falta, falla en vez de dar acceso total.
+export const obtenerPacientes = async ({ idOdontologo = null, idsClinica = null }) => {
     const query = `
         SELECT
             p.idPaciente   AS id_paciente,
@@ -15,15 +15,17 @@ export const obtenerPacientes = async ({ paquete, idUsuario } = {}) => {
             u.activo,
             u.correo,
             p.idOdontologo AS id_odontologo,
-            CONCAT_WS(' ', o.nombre, o.ape_pat, o.ape_mat) AS nombre_odontologo
+            CONCAT_WS(' ', o.nombre, o.ape_pat, o.ape_mat) AS nombre_odontologo,
+            e.idExpediente AS id_expediente
         FROM Pacientes p
         LEFT JOIN Usuarios u    ON p.idUsuario    = u.idUsuario
         LEFT JOIN Odontologos o ON p.idOdontologo = o.idOdontologo
-        ${esOdontologo ? 'WHERE o.idUsuario = $1' : ''}
+        LEFT JOIN Expediente e  ON e.idPaciente   = p.idPaciente AND e.activo
+        WHERE ${condicionAlcance('$1', '$2')}
         ORDER BY p.ape_pat, p.nombre;
     `;
 
-    const { rows } = await conexion.query(query, esOdontologo ? [idUsuario] : []);
+    const { rows } = await conexion.query(query, [idOdontologo, idsClinica]);
     return rows;
 };
 export const actualizarPaciente = async (
