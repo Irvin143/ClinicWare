@@ -12,6 +12,8 @@ const origenesPermitidos = [
     'https://denta-web-inky.vercel.app',
 ];
 
+// Estudios del paciente: el archivo viaja en base64 (3 MB ≈ 4 MB de texto). Va antes del parser global.
+app.use('/api/mis-estudios', express.json({ limit: '5mb' }));
 app.use(express.json()); // comentario
 app.use(cors({
     origin(origin, callback) {
@@ -82,7 +84,13 @@ app.use('/api/solicitudes-cambio', solicitudesCambio);
 import expedienteRoutes from './routes/expediente/expedienteRutas.js';
 app.use('/api/expedientes', expedienteRoutes);
 
+import misEstudiosRoutes from './routes/expediente/misEstudiosRutas.js';
+app.use('/api/mis-estudios', misEstudiosRoutes);
+
 app.use((err, req, res, next) => {
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ error: 'El archivo es demasiado grande.' });
+    }
     if (err.status) {
         return res.status(err.status).json({ error: err.message });
     }

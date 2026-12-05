@@ -103,6 +103,20 @@ pnpm dev       # Desarrollo con nodemon
 | PUT | `/citas/:idCita/nota` | `{ diagnostico, tratamiento, observaciones }`; solo el odontólogo de la cita y si está `ATENDIDA` |
 | GET | `/estudios/:id` | `{ nombre, mime, contenido }` (base64) |
 
+## API de estudios del paciente
+
+`/api/mis-estudios`, solo para el paciente y solo sobre su propio expediente. El archivo se guarda cifrado en `estudio_paciente.contenido`. El body de esta ruta admite hasta 5 MB.
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| GET | `/` | Metadatos de sus estudios activos: `[{ id, id_estudio, estudio, fecha_expedicion, nombre_archivo, mime, tamano, fecha_subida }]` |
+| GET | `/tipos` | Tipos de estudio activos para el select: `[{ id, nombre }]` |
+| POST | `/` | `{ id_estudio, nombre_archivo, mime, fecha_expedicion, contenido_base64 }` → 201 con los metadatos. Valida: mime PDF/PNG/JPEG, máximo 3 MB decodificado, firma del archivo coherente con el mime, fecha no futura, tipo de estudio activo |
+| GET | `/:id` | `{ nombre, mime, contenido }` (base64) |
+| DELETE | `/:id` | Baja lógica (`activo = false`) → 204 |
+
+Un estudio ajeno responde 404, igual que uno inexistente.
+
 ## Siguiente etapa
 
 - Incorporar pruebas automatizadas para autenticación, permisos, alcance de datos y contratos API.
