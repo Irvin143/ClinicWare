@@ -28,6 +28,8 @@ import PantallaSala from '../modules/sala/pantallaSala.jsx'; // ajusta la ruta s
 import MiDiaOdontologo from "../modules/catalogos/odontologos/MiDiaOdontologo.jsx";
 import PantallaSalaAcceso from "../modules/sala/pantallaSalaAcceso.jsx";
 import AyudaPage from "../modules/ayuda/AyudaPage.jsx";
+import ExpedientePage from "../modules/expediente/ExpedientePage.jsx";
+import MisEstudiosPage from "../modules/panel/MisEstudiosPage.jsx";
 
 // dentro de <Routes>, junto a tus otras rutas:
 
@@ -58,8 +60,10 @@ export default function App() {
           <Route path="/inicio" element={<PanelPacientePage />} />
           <Route path="/panel-paciente" element={<Navigate to="/inicio" replace />} />
           <Route path="/mis-citas" element={<MisCItas />} />
+          <Route path="/mis-estudios" element={<MisEstudiosPage />} />
           <Route path="/clinicas" element={<ClinicasPage />} />
           <Route path="/pacientes" element={<PacientesPage />} />
+          <Route path="/expediente" element={<ExpedientePage />} />
           <Route path="/agenda" element={<AgendaPage />} />
           <Route path="/odontologos" element={<OdontologosPage />} />
           <Route path="/especialidades" element={<EspecialidadesPage />} />

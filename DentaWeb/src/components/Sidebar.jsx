@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Building2, BriefcaseMedical, Calendar, CalendarClock, ChevronLeft, ChevronRight, DoorOpen, GraduationCap, Home, IdCard, KeyRound, LayoutGrid, LogOut, Menu, Package, Scan, Shield, Stethoscope, UserCog, Users, X } from 'lucide-react';
+import { Building2, BriefcaseMedical, Calendar, CalendarClock, ChevronLeft, ChevronRight, DoorOpen, FolderOpen, GraduationCap, Home, IdCard, KeyRound, LayoutGrid, LogOut, Menu, Package, Scan, Shield, Stethoscope, UserCog, Users, X } from 'lucide-react';
 import { borrarSesion, getAuth, puedeVer, primeraRutaPermitida } from '../config/permisos'; // ajusta la ruta a donde guardes permisos.js
 import ControlTema from './ControlTema.jsx';
 import ModalCambiarPassword from './ModalCambiarPassword';
@@ -14,6 +14,7 @@ const navItems = [
   { path: '/panel', label: 'Panel principal', icon: LayoutGrid },
   { path: '/inicio', label: 'Inicio', icon: Home },
   { path: '/mis-citas', label: 'Mis citas', icon: Calendar },
+  { path: '/mis-estudios', label: 'Mis estudios', icon: FolderOpen },
   { path: '/pacientes', label: 'Pacientes', icon: Users },
   { path: '/agenda', label: 'Agenda', icon: Calendar },
   { path: '/odontologos', label: 'Odontólogos', icon: Stethoscope },

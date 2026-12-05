@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Eye, EyeOff, KeyRound, Users } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, FileText, KeyRound, Users } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
 import { ChecklistContrasena, errorContrasena } from '../../../components/ChecklistContrasena.jsx';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo, mapearErrorBackend } from '../../../components/avisosFormulario.jsx';
@@ -56,6 +57,7 @@ const mapearPaciente = (p) => ({
   telefono: p.telefono,
   correo: p.correo,
   odontologo: p.nombre_odontologo,
+  expediente: p.id_expediente,
   estado: p.activo ? 'Activo' : 'Inactivo',
 });
 
@@ -93,6 +95,7 @@ export default function PacientesPage() {
   const [verContrasena, setVerContrasena] = useState(false);
   const [verConfirmar, setVerConfirmar] = useState(false);
 
+  const navigate = useNavigate();
   const esOdontologo = identidades(getAuth()?.usuario).includes('odontologo');
   const creando = editandoId === null;
 
@@ -437,6 +440,13 @@ export default function PacientesPage() {
         onCerrar: resetFormulario,
         guardando,
       }}
+      accionesExtra={[
+        {
+          icono: FileText,
+          titulo: 'Ver expediente',
+          onClick: (fila) => navigate(`/expediente?paciente=${fila.id}`),
+        },
+      ]}
     />
   );
 }

@@ -469,6 +469,49 @@ export const salaApi = {
   },
 };
 
+export const expedientesApi = {
+  // { paciente, id_expediente, fecha_apertura, antecedentes_medicos, alergias, puede_editar, citas: [...], estudios: [...] }
+  obtener(idPaciente) {
+    return apiRequest(`/api/expedientes/${idPaciente}`, { method: "GET" });
+  },
+  // payload: { antecedentes_medicos?, alergias? }
+  actualizar(idPaciente, payload) {
+    return apiRequest(`/api/expedientes/${idPaciente}`, { method: "PUT", body: payload });
+  },
+  // payload: { diagnostico?, tratamiento?, observaciones? }
+  guardarNota(idCita, payload) {
+    return apiRequest(`/api/expedientes/citas/${idCita}/nota`, { method: "PUT", body: payload });
+  },
+  // { nombre, mime, contenido (base64) }
+  descargarEstudio(id) {
+    return apiRequest(`/api/expedientes/estudios/${id}`, { method: "GET" });
+  },
+};
+
+export const misEstudiosApi = {
+  // [{ id, id_estudio, estudio, fecha_expedicion, nombre_archivo, mime, tamano, fecha_subida }]
+  listar() {
+    return apiRequest("/api/mis-estudios", { method: "GET" });
+  },
+  // Tipos de estudio activos para el select: [{ id, nombre }]
+  tipos() {
+    return apiRequest("/api/mis-estudios/tipos", { method: "GET" });
+  },
+  // payload: { id_estudio, nombre_archivo, mime, fecha_expedicion, contenido_base64 (sin prefijo data:) }
+  // Devuelve 201 con los metadatos del estudio creado
+  subir(payload) {
+    return apiRequest("/api/mis-estudios", { method: "POST", body: payload });
+  },
+  // { nombre, mime, contenido (base64) }
+  descargar(id) {
+    return apiRequest(`/api/mis-estudios/${id}`, { method: "GET" });
+  },
+  // Baja lógica; responde 204 sin cuerpo
+  eliminar(id) {
+    return apiRequest(`/api/mis-estudios/${id}`, { method: "DELETE" });
+  },
+};
+
 export const solicitudesCambioApi = {
   // { odontologoActual: 'Dr. Juan Pérez' | null }
   odontologoActual(options = {}) {
