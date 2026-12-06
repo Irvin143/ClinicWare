@@ -4,6 +4,7 @@ import { cifrar, descifrar } from '../../utils/cifrado.js';
 export const TAMANO_MAX = 3 * 1024 * 1024; // 3145728 bytes del archivo ya decodificado
 const ZONA = 'America/Mazatlan';
 const LARGO_MAX_NOMBRE = 255;
+const FECHA_MIN = '1900-01-01';
 
 // Firma (bytes mágicos) que debe traer el archivo según su mime
 const FIRMAS = {
@@ -55,6 +56,7 @@ export function validarSubida(body) {
 
     const fechaExpedicion = body.fecha_expedicion;
     if (!fechaValida(fechaExpedicion)) return { error: 'fecha_expedicion debe ser una fecha válida (AAAA-MM-DD)' };
+    if (fechaExpedicion < FECHA_MIN) return { error: 'La fecha de expedición no puede ser anterior al 1 de enero de 1900' };
     if (fechaExpedicion > hoyEnZona()) return { error: 'La fecha de expedición no puede ser futura' };
 
     const base64 = typeof body.contenido_base64 === 'string' ? body.contenido_base64.replace(/\s/g, '') : '';
@@ -93,8 +95,10 @@ export async function listarTipos() {
     return rows;
 }
 
+// fecha_expedicion como texto: pg convertiría el DATE a Date en la zona del servidor
 const COLUMNAS_META =`ep.idEstudio_paciente AS id, ep.idEstudio AS id_estudio, es.nombre AS estudio,
-                ep.fecha_expedicion, ep.nombre_archivo, ep.mime, ep.tamano, ep.fecha_subida`;
+                to_char(ep.fecha_expedicion, 'YYYY-MM-DD') AS fecha_expedicion,
+                ep.nombre_archivo, ep.mime, ep.tamano, ep.fecha_subida`;
 
 export async function listar(idUsuario) {
     const idExpediente = await idExpedienteDeUsuario(idUsuario);
@@ -123,7 +127,7 @@ export async function subir(idUsuario, { idEstudio, mime, nombreArchivo, fechaEx
             RETURNING *
          )
          SELECT n.idEstudio_paciente AS id, n.idEstudio AS id_estudio, es.nombre AS estudio,
-                n.fecha_expedicion, n.nombre_archivo, n.mime, n.tamano, n.fecha_subida
+                to_char(n.fecha_expedicion, 'YYYY-MM-DD') AS fecha_expedicion, n.nombre_archivo, n.mime, n.tamano, n.fecha_subida
          FROM nuevo n
          JOIN estudios es ON es.idEstudio = n.idEstudio`,
         [idExpediente, idEstudio, fechaExpedicion, nombreArchivo, mime, contenido.length, cifrar(contenido)]

@@ -92,7 +92,8 @@ export async function obtenerExpediente(idPaciente, alcance) {
 
     const estudios = exp.id_expediente == null ? [] : (await conexion.query(
         `SELECT ep.idEstudio_paciente AS id, ep.idEstudio AS id_estudio, es.nombre AS estudio,
-                ep.fecha_expedicion, ep.nombre_archivo, ep.mime, ep.tamano, ep.fecha_subida
+                to_char(ep.fecha_expedicion, 'YYYY-MM-DD') AS fecha_expedicion,
+                ep.nombre_archivo, ep.mime, ep.tamano, ep.fecha_subida
          FROM estudio_paciente ep
          JOIN estudios es ON es.idEstudio = ep.idEstudio
          WHERE ep.idExpediente = $1::int AND ep.activo

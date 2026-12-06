@@ -8,7 +8,6 @@ import { useToasts } from '../../hooks/useToasts.js';
 import { misEstudiosApi } from '../../services/api.js';
 import { abrirArchivoBase64, leerComoBase64 } from '../../utils/helpers.js';
 
-const LOCALE = 'es-MX';
 const ZONA = 'America/Mazatlan'; // la misma que usa el backend para "no futura"
 const TAMANO_MAX = 3 * 1024 * 1024; // igual que el backend
 const MIME_POR_EXTENSION = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
@@ -18,12 +17,10 @@ const FORM_INICIAL = { id_estudio: '', archivo: null, fecha_expedicion: '' };
 
 const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONA }).format(new Date());
 
-// fecha_expedicion llega como 'AAAA-MM-DD' o ISO ('AAAA-MM-DDT...'): solo importa el día
-const fechaLegible = (valor) => {
-  const [y, m, d] = String(valor ?? '').slice(0, 10).split('-').map(Number);
-  if (!y || !m || !d) return '—';
-  return new Date(y, m - 1, d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' });
-};
+const FECHA_MIN = '1900-01-01'; // igual que el backend
+
+// fecha_expedicion llega como 'AAAA-MM-DD': se muestra tal cual, sin pasar por Date
+const fechaLegible = (valor) => (/^\d{4}-\d{2}-\d{2}/.test(valor ?? '') ? valor.slice(0, 10) : '—');
 
 const tamanoLegible = (bytes) =>
   bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -45,7 +42,9 @@ function validarFormulario(form) {
     errores.archivo = `El archivo pesa ${tamanoLegible(form.archivo.size)}; el máximo es 3 MB.`;
   }
   if (!form.fecha_expedicion) errores.fecha_expedicion = 'Indica la fecha de expedición.';
-  else if (form.fecha_expedicion > hoy()) errores.fecha_expedicion = 'La fecha no puede ser futura.';
+  else if (form.fecha_expedicion < FECHA_MIN) {
+    errores.fecha_expedicion = 'La fecha no puede ser anterior al 1 de enero de 1900.';
+  } else if (form.fecha_expedicion > hoy()) errores.fecha_expedicion = 'La fecha no puede ser futura.';
   return errores;
 }
 
@@ -380,6 +379,7 @@ export default function MisEstudiosPage() {
             <input
               id="estudio-fecha"
               type="date"
+              min={FECHA_MIN}
               max={hoy()}
               value={form.fecha_expedicion}
               onChange={handleChange('fecha_expedicion')}

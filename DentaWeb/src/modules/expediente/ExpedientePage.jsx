@@ -671,7 +671,7 @@ export default function ExpedientePage() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium text-on-surface">{e.estudio}</p>
                         <p className="truncate text-xs text-on-surface-variant" title={e.nombre_archivo}>
-                          {fechaCorta(e.fecha_expedicion)} · {tamanoLegible(e.tamano)}
+                          {ymd(e.fecha_expedicion)} · {tamanoLegible(e.tamano)}
                         </p>
                       </div>
                       <button
