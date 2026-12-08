@@ -35,16 +35,16 @@ const mimeDeArchivo = (archivo) =>
 
 function validarFormulario(form) {
   const errores = {};
-  if (!form.id_estudio) errores.id_estudio = 'Selecciona el tipo de estudio.';
-  if (!form.archivo) errores.archivo = 'Selecciona un archivo.';
-  else if (!mimeDeArchivo(form.archivo)) errores.archivo = 'Solo se aceptan archivos PDF, PNG o JPG.';
+  if (!form.id_estudio) errores.id_estudio = 'Selecciona el tipo de estudio';
+  if (!form.archivo) errores.archivo = 'Selecciona un archivo';
+  else if (!mimeDeArchivo(form.archivo)) errores.archivo = 'Solo se aceptan archivos PDF, PNG o JPG';
   else if (form.archivo.size > TAMANO_MAX) {
-    errores.archivo = `El archivo pesa ${tamanoLegible(form.archivo.size)}; el máximo es 3 MB.`;
+    errores.archivo = `El archivo pesa ${tamanoLegible(form.archivo.size)}; el máximo es 3 MB`;
   }
-  if (!form.fecha_expedicion) errores.fecha_expedicion = 'Indica la fecha de expedición.';
+  if (!form.fecha_expedicion) errores.fecha_expedicion = 'Indica la fecha de expedición';
   else if (form.fecha_expedicion < FECHA_MIN) {
-    errores.fecha_expedicion = 'La fecha no puede ser anterior al 1 de enero de 1900.';
-  } else if (form.fecha_expedicion > hoy()) errores.fecha_expedicion = 'La fecha no puede ser futura.';
+    errores.fecha_expedicion = 'La fecha no puede ser anterior al 1 de enero de 1900';
+  } else if (form.fecha_expedicion > hoy()) errores.fecha_expedicion = 'La fecha no puede ser futura';
   return errores;
 }
 
@@ -162,7 +162,7 @@ export default function MisEstudiosPage() {
         contenido_base64: await leerComoBase64(form.archivo),
       });
       setModalAbierto(false);
-      exito('Estudio subido correctamente');
+      exito('Estudio subido correctamente.');
       await cargarEstudios();
     } catch (err) {
       avisarError(err.message || 'No se pudo subir el estudio.');
@@ -187,7 +187,7 @@ export default function MisEstudiosPage() {
     const { id } = porEliminar;
     try {
       await misEstudiosApi.eliminar(id);
-      exito('Estudio eliminado correctamente');
+      exito('Estudio eliminado correctamente.');
       await cargarEstudios();
     } catch (err) {
       avisarError(err.message || 'No se pudo eliminar el estudio.');

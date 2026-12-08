@@ -47,7 +47,7 @@ export async function verificarAlcancePaciente(idPaciente, { idOdontologo = null
         [idPaciente, idOdontologo, idsClinica]
     );
     if (!rows[0]) throw errorHttp(404, 'Paciente no encontrado');
-    if (!rows[0].permitido) throw errorHttp(403, 'Este paciente no está en tu alcance.');
+    if (!rows[0].permitido) throw errorHttp(403, 'Este paciente no está en tu alcance');
 }
 
 /* ============================================================
@@ -136,7 +136,7 @@ export async function obtenerExpediente(idPaciente, alcance) {
 
 // datos solo trae los campos enviados; los omitidos conservan su valor (flag $n::boolean).
 export async function actualizarExpediente(idPaciente, alcance, datos) {
-    if (alcance.idOdontologo == null) throw errorHttp(403, 'Solo el odontólogo puede editar el expediente.');
+    if (alcance.idOdontologo == null) throw errorHttp(403, 'Solo el odontólogo puede editar el expediente');
     await verificarAlcancePaciente(idPaciente, alcance);
 
     const { rows: [exp] } = await conexion.query(
@@ -160,7 +160,7 @@ export async function actualizarExpediente(idPaciente, alcance, datos) {
 }
 
 export async function guardarNota(idCita, alcance, datos) {
-    if (alcance.idOdontologo == null) throw errorHttp(403, 'Solo el odontólogo de la cita puede registrar la nota.');
+    if (alcance.idOdontologo == null) throw errorHttp(403, 'Solo el odontólogo de la cita puede registrar la nota');
 
     const { rows: [cita] } = await conexion.query(
         'SELECT idOdontologo AS id_odontologo, estado FROM citas WHERE idCita = $1::int',
@@ -168,9 +168,9 @@ export async function guardarNota(idCita, alcance, datos) {
     );
     if (!cita) throw errorHttp(404, 'Cita no encontrada');
     if (cita.id_odontologo !== alcance.idOdontologo) {
-        throw errorHttp(403, 'Solo el odontólogo de la cita puede registrar la nota.');
+        throw errorHttp(403, 'Solo el odontólogo de la cita puede registrar la nota');
     }
-    if (cita.estado !== 'ATENDIDA') throw errorHttp(400, 'Solo se puede registrar la nota de una cita atendida.');
+    if (cita.estado !== 'ATENDIDA') throw errorHttp(400, 'Solo se puede registrar la nota de una cita atendida');
 
     // Al insertar, los omitidos quedan en NULL; al actualizar, conservan su valor.
     const { rows: [nota] } = await conexion.query(

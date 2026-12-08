@@ -82,7 +82,7 @@ const tamanoLegible = (bytes) =>
 const validarLargo = (form) => {
   const errores = {};
   for (const [campo, valor] of Object.entries(form)) {
-    if (valor.length > LARGO_MAX) errores[campo] = `Máximo ${LARGO_MAX.toLocaleString(LOCALE)} caracteres.`;
+    if (valor.length > LARGO_MAX) errores[campo] = `Máximo ${LARGO_MAX.toLocaleString(LOCALE)} caracteres`;
   }
   return errores;
 };
@@ -92,7 +92,7 @@ const validarFormularioDatos = validarLargo;
 const validarFormularioNota = (form) => {
   const errores = validarLargo(form);
   if (Object.values(form).every((v) => !v.trim())) {
-    errores.diagnostico = 'Escribe al menos el diagnóstico, el tratamiento o las observaciones.';
+    errores.diagnostico = 'Escribe al menos el diagnóstico, el tratamiento o las observaciones';
   }
   return errores;
 };

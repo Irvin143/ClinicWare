@@ -80,7 +80,7 @@ async function idExpedienteDeUsuario(idUsuario) {
          LIMIT 1`,
         [idUsuario]
     );
-    if (!rows[0]) throw errorHttp(404, 'No tienes un expediente activo.');
+    if (!rows[0]) throw errorHttp(404, 'No tienes un expediente activo');
     return rows[0].id_expediente;
 }
 
@@ -132,7 +132,7 @@ export async function subir(idUsuario, { idEstudio, mime, nombreArchivo, fechaEx
          JOIN estudios es ON es.idEstudio = n.idEstudio`,
         [idExpediente, idEstudio, fechaExpedicion, nombreArchivo, mime, contenido.length, cifrar(contenido)]
     );
-    if (!estudio) throw errorHttp(400, 'El tipo de estudio no existe o está inactivo.');
+    if (!estudio) throw errorHttp(400, 'El tipo de estudio no existe o está inactivo');
     return estudio;
 }
 

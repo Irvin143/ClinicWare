@@ -20,7 +20,7 @@ export function leerComoBase64(archivo) {
   return new Promise((resolve, reject) => {
     const lector = new FileReader();
     lector.onload = () => resolve(String(lector.result).split(',')[1] ?? '');
-    lector.onerror = () => reject(lector.error ?? new Error('No se pudo leer el archivo'));
+    lector.onerror = () => reject(lector.error ?? new Error('No se pudo leer el archivo.'));
     lector.readAsDataURL(archivo);
   });
 }
