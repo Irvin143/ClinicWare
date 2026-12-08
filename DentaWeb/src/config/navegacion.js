@@ -1,0 +1,24 @@
+import { Building2, BriefcaseMedical, Calendar, DoorOpen, FolderOpen, GraduationCap, Home, IdCard, LayoutGrid, Package, Scan, Shield, Stethoscope, UserCog, Users } from 'lucide-react';
+
+// Menú lateral; también da el nombre de página del título de la pestaña
+export const navItems = [
+  { path: '/panel', label: 'Panel principal', icon: LayoutGrid },
+  { path: '/inicio', label: 'Inicio', icon: Home },
+  { path: '/mis-citas', label: 'Mis citas', icon: Calendar },
+  { path: '/mis-estudios', label: 'Mis estudios', icon: FolderOpen },
+  { path: '/pacientes', label: 'Pacientes', icon: Users },
+  { path: '/agenda', label: 'Agenda', icon: Calendar },
+  { path: '/odontologos', label: 'Odontólogos', icon: Stethoscope },
+  { path: '/clinicas', label: 'Clínicas', icon: Building2 },
+  { path: '/consultorios', label: 'Consultorios', icon: DoorOpen },
+  { path: '/servicios', label: 'Servicios', icon: BriefcaseMedical },
+  { path: '/especialidades', label: 'Especialidades', icon: GraduationCap },
+  { path: '/estudios', label: 'Estudios', icon: Scan },
+  { path: '/paquetes', label: 'Paquetes de roles', icon: Package },
+  { path: '/roles', label: 'Roles', icon: Shield },
+  { path: '/tipos-usuario', label: 'Tipos de usuario', icon: IdCard },
+  { path: '/usuarios', label: 'Usuarios', icon: UserCog },
+  { path: '/mi-dia', label: 'Mi día', icon: UserCog },
+  { path: '/pantalla-sala', label: 'Pantalla de sala', icon: UserCog },
+  { path: '/ayuda', label: 'Ayuda', icon: UserCog }
+];
