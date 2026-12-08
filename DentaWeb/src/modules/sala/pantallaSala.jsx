@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, X } from "lucide-react";
 import { salaApi } from "../../services/api.js";
 import { getAuth, primeraRutaPermitida } from "../../config/permisos.js";
+import { NOMBRE_PESTANA_SALA } from "../../utils/pantallaSala.js";
 
 const MS_OCULTAR_VOLVER = 3000;
 
@@ -56,6 +57,12 @@ export default function PantallaSala() {
   }, [auth]);
 
   const volver = () => {
+    // Abierta por abrirPantallaSala: cerrarla deja ver la pestaña original.
+    // Si el navegador no deja cerrarla, closed sigue en false y se usa el camino de siempre.
+    if (window.name === NOMBRE_PESTANA_SALA) {
+      window.close();
+      if (window.closed) return;
+    }
     // idx lo guarda React Router; 0 = no hay página previa (p. ej. abierta en pestaña nueva)
     if (window.history.state?.idx > 0) navigate(-1);
     else navigate(primeraRutaPermitida(auth.usuario) ?? "/", { replace: true });

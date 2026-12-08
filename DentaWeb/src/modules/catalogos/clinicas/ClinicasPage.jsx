@@ -12,7 +12,9 @@ import {
   cargarCatalogoSepomex,
   entradaSepomex,
 } from '../../../utils/sepomex.js';
-import { useNavigate } from 'react-router-dom';
+import { ToastContainer } from '../../../components/Toast.jsx';
+import { useToasts } from '../../../hooks/useToasts.js';
+import { abrirPantallaSala } from '../../../utils/pantallaSala.js';
 
 // Mobile: compacto. Desktop (md:): más amplio y cómodo
 const inputClass =
@@ -280,7 +282,7 @@ export default function ClinicasPage() {
   const [verContrasena, setVerContrasena] = useState(false);
   const [verConfirmar, setVerConfirmar] = useState(false);
 
-  const navigate = useNavigate();
+  const { toasts, error: avisarError, cerrar: cerrarToast } = useToasts();
 
   const creando = editandoId === null;
 
@@ -695,6 +697,8 @@ export default function ClinicasPage() {
   );
 
   return (
+    <>
+    <ToastContainer toasts={toasts} onCerrar={cerrarToast} />
     <CatalogoPage
       titulo="Clínicas"
       subtitulo="Gestiona las sedes activas de la red médica."
@@ -720,9 +724,13 @@ export default function ClinicasPage() {
         {
           icono: Monitor,
           titulo: 'Pantalla de sala',
-          onClick: (fila) => navigate(`/sala?clinica=${fila.id}`),
+          onClick: async (fila) => {
+            const errorSala = await abrirPantallaSala(fila.id);
+            if (errorSala) avisarError(errorSala);
+          },
         },
       ]}
     />
+    </>
   );
 }

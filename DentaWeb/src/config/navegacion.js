@@ -1,4 +1,4 @@
-import { Building2, BriefcaseMedical, Calendar, DoorOpen, FolderOpen, GraduationCap, Home, IdCard, LayoutGrid, Package, Scan, Shield, Stethoscope, UserCog, Users } from 'lucide-react';
+import { Building2, BriefcaseMedical, Calendar, DoorOpen, FolderOpen, GraduationCap, Home, IdCard, LayoutGrid, Monitor, Package, Scan, Shield, Stethoscope, UserCog, Users } from 'lucide-react';
 
 // Menú lateral; también da el nombre de página del título de la pestaña
 // y la página de inicio tras el login (el primer ítem visible para el rol)
@@ -20,6 +20,7 @@ export const navItems = [
   { path: '/roles', label: 'Roles', icon: Shield },
   { path: '/tipos-usuario', label: 'Tipos de usuario', icon: IdCard },
   { path: '/mi-dia', label: 'Mi día', icon: UserCog },
-  { path: '/pantalla-sala', label: 'Pantalla de sala', icon: UserCog },
+  // pestanaNueva: no navega; abre la sala en otra pestaña (el path solo sirve para el permiso)
+  { path: '/pantalla-sala', label: 'Pantalla de sala', icon: Monitor, pestanaNueva: true },
   { path: '/ayuda', label: 'Ayuda', icon: UserCog }
 ];

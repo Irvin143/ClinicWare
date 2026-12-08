@@ -7,6 +7,7 @@ import { navItems } from '../config/navegacion.js';
 import ControlTema from './ControlTema.jsx';
 import ModalCambiarPassword from './ModalCambiarPassword';
 import { ToastContainer } from './Toast';
+import { abrirPantallaSala } from '../utils/pantallaSala.js';
 
 const DURACION_TOAST = 3000;
 const DURACION_SALIDA = 300;
@@ -138,6 +139,13 @@ export function Sidebar() {
     [cerrarToast]
   );
 
+  // No navega: la pestaña actual se queda donde está y la sala sale en otra
+  const abrirSala = async () => {
+    setAbierto(false);
+    const errorSala = await abrirPantallaSala();
+    if (errorSala) mostrarToast('error', errorSala);
+  };
+
   // Solo se muestran las opciones a las que el usuario tiene acceso
   const itemsVisibles = navItems.filter((item) => puedeVer(item.path, usuario));
 
@@ -260,6 +268,21 @@ export function Sidebar() {
             <ul className="m-0 list-none space-y-1.5 p-0">
               {itemsVisibles.map((item) => (
                 <li key={item.path}>
+                  {item.pestanaNueva ? (
+                    <button
+                      type="button"
+                      onClick={abrirSala}
+                      className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-500 transition-all duration-200 hover:bg-slate-50 hover:text-slate-700 dark:text-on-surface-variant dark:hover:bg-surface-container dark:hover:text-on-surface"
+                    >
+                      <item.icon
+                        size={18}
+                        aria-hidden="true"
+                        className="text-slate-400 group-hover:text-slate-500 dark:text-outline dark:group-hover:text-on-surface-variant"
+                      />
+                      {item.label}
+                      <span className="sr-only">(se abre en una pestaña nueva)</span>
+                    </button>
+                  ) : (
                   <NavLink
                     to={item.path}
                     onClick={() => setAbierto(false)}
@@ -291,6 +314,7 @@ export function Sidebar() {
                       </>
                     )}
                   </NavLink>
+                  )}
                 </li>
               ))}
             </ul>

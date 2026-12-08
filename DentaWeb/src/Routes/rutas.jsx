@@ -26,7 +26,6 @@ import MisCItas from "../modules/panel/MisCitas.jsx";
 import AgendaPage from "../modules/agenda/AgendaPage.jsx";
 import PantallaSala from '../modules/sala/pantallaSala.jsx'; // ajusta la ruta según dónde pusiste el archivo
 import MiDiaOdontologo from "../modules/catalogos/odontologos/MiDiaOdontologo.jsx";
-import PantallaSalaAcceso from "../modules/sala/pantallaSalaAcceso.jsx";
 import AyudaPage from "../modules/ayuda/AyudaPage.jsx";
 import ExpedientePage from "../modules/expediente/ExpedientePage.jsx";
 import MisEstudiosPage from "../modules/panel/MisEstudiosPage.jsx";
@@ -56,7 +55,8 @@ export default function App() {
         <Route element={<ProtectedLayout />}>
           <Route path="/panel" element={<RedirigirInicio />} />
           <Route path="/mi-dia" element={<MiDiaOdontologo />} /> 
-          <Route path="/pantalla-sala" element={<PantallaSalaAcceso />} /> 
+          {/* El menú abre la sala en otra pestaña; esta ruta solo atiende enlaces viejos */}
+          <Route path="/pantalla-sala" element={<RedirigirInicio />} />
           <Route path="/inicio" element={<PanelPacientePage />} />
           <Route path="/panel-paciente" element={<Navigate to="/inicio" replace />} />
           <Route path="/mis-citas" element={<MisCItas />} />
