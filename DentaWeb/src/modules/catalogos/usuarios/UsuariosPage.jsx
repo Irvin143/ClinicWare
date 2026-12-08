@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Eye, EyeOff, KeyRound } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { ChecklistContrasena, errorContrasena } from '../../../components/ChecklistContrasena.jsx';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { avisoTelefonoOcupado } from '../../../utils/telefonoCompartido.js';
@@ -154,6 +155,13 @@ export default function UsuariosPage() {
     aplicar(resClinicas, setClinicas, 'clinicas', 'clínicas');
     aplicar(resOdontologos, setOdontologos, 'odontologos', 'odontólogos');
     aplicar(resPacientes, setPacientes, 'pacientes', 'pacientes');
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await usuariosApi.listar(signal);
+    setUsuarios(conservarSiIgual(comoLista(data, 'usuarios')));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -646,6 +654,7 @@ export default function UsuariosPage() {
       placeholderBusqueda="Buscar por correo, tipo o paquete..."
       datos={usuarios.map(mapearUsuario)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

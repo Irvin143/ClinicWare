@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, FileText, KeyRound, Users } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { ChecklistContrasena, errorContrasena } from '../../../components/ChecklistContrasena.jsx';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo, mapearErrorBackend } from '../../../components/avisosFormulario.jsx';
 import { avisoTelefonoOcupado } from '../../../utils/telefonoCompartido.js';
@@ -123,6 +124,13 @@ export default function PacientesPage() {
     } else {
       console.error('Error al cargar odontólogos:', resOdontologos.reason);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await pacientesApi.listar(signal);
+    setPacientes(conservarSiIgual(comoLista(data, 'pacientes')));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -426,6 +434,7 @@ export default function PacientesPage() {
       placeholderBusqueda="Buscar por nombre, teléfono o correo..."
       datos={pacientes.map(mapearPaciente)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={esOdontologo ? undefined : handleEliminar}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { CalendarClock } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { tiposCitaApi } from '../../../services/api.js'; // agrega tiposCitaApi en este archivo
 
@@ -42,6 +43,13 @@ export default function TiposCitaPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await tiposCitaApi.listar(signal);
+    setTipos(conservarSiIgual(data?.tipos ?? (Array.isArray(data) ? data : [])));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -148,6 +156,7 @@ export default function TiposCitaPage() {
       placeholderBusqueda="Buscar por nombre..."
       datos={tipos.map(mapearTipoCita)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Scan } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { estudiosApi } from '../../../services/api.js';
 
@@ -127,6 +128,13 @@ export default function EstudiosPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await estudiosApi.listar(signal);
+    setEstudios(conservarSiIgual(data?.estudios ?? (Array.isArray(data) ? data : [])));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -320,6 +328,7 @@ export default function EstudiosPage() {
       placeholderBusqueda="Buscar por nombre o descripción..."
       datos={estudios.map(mapearEstudio)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

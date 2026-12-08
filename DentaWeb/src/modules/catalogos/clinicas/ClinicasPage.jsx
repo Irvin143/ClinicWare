@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Building2, Eye, EyeOff, KeyRound, Monitor } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { ChecklistContrasena, errorContrasena } from '../../../components/ChecklistContrasena.jsx';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { clinicasApi } from '../../../services/api.js';
@@ -312,6 +313,13 @@ export default function ClinicasPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await clinicasApi.listar(signal);
+    setClinicas(conservarSiIgual(comoLista(data, 'clinicas')));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -694,6 +702,7 @@ export default function ClinicasPage() {
       placeholderBusqueda="Buscar por nombre de clínica o dirección..."
       datos={clinicas.map(mapearClinica)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

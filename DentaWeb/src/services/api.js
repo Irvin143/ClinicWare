@@ -114,8 +114,8 @@ export const authApi = {
 };
 
 export const clinicasApi = {
-  listar() {
-    return apiRequest("/api/clinicas", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/clinicas", { method: "GET", signal });
   },
   listarSedes(id) {
     return apiRequest(`/api/clinicas/por-servicio/${id}`, { method: "GET" });
@@ -139,8 +139,8 @@ export const clinicasApi = {
 };
 
 export const usuariosApi = {
-  listar() {
-    return apiRequest("/api/usuarios", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/usuarios", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/usuarios", { method: "POST", body: payload });
@@ -157,8 +157,8 @@ export const usuariosApi = {
 };
 
 export const pacientesApi = {
-  listar() {
-    return apiRequest("/api/pacientes", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/pacientes", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/pacientes", { method: "POST", body: payload });
@@ -179,8 +179,8 @@ export const pacientesApi = {
 };
 
 export const odontologosApi = {
-  listar() {
-    return apiRequest("/api/odontologos", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/odontologos", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/odontologos", { method: "POST", body: payload });
@@ -211,8 +211,8 @@ export const odontologosApi = {
 };
 
 export const especialidadesApi = {
-  listar() {
-    return apiRequest("/api/especialidades", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/especialidades", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/especialidades", { method: "POST", body: payload });
@@ -230,8 +230,8 @@ export const especialidadesApi = {
 };
 
 export const consultoriosApi = {
-  listar() {
-    return apiRequest("/api/consultorios", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/consultorios", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/consultorios", { method: "POST", body: payload });
@@ -249,8 +249,8 @@ export const consultoriosApi = {
 };
 
 export const estudiosApi = {
-  listar() {
-    return apiRequest("/api/estudios", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/estudios", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/estudios", { method: "POST", body: payload });
@@ -268,8 +268,8 @@ export const estudiosApi = {
 };
 
 export const rolesApi = {
-  listar() {
-    return apiRequest("/api/roles", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/roles", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/roles", { method: "POST", body: payload });
@@ -287,8 +287,8 @@ export const rolesApi = {
 };
 
 export const paquetesApi = {
-  listar() {
-    return apiRequest("/api/paquetes-roles", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/paquetes-roles", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/paquetes-roles", { method: "POST", body: payload });
@@ -306,8 +306,8 @@ export const paquetesApi = {
 };
 
 export const serviciosApi = {
-  listar() {
-    return apiRequest("/api/servicios", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/servicios", { method: "GET", signal });
   },
   listarCatalogo() {
     return apiRequest("/api/servicios/catalogo", { method: "GET" });
@@ -329,8 +329,8 @@ export const serviciosApi = {
 };
 
 export const tiposCitaApi = {
-  listar() {
-    return apiRequest("/api/tipos-cita", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/tipos-cita", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/tipos-cita", { method: "POST", body: payload });
@@ -348,8 +348,8 @@ export const tiposCitaApi = {
 };
 
 export const tiposUsuarioApi = {
-  listar() {
-    return apiRequest("/api/tipos-usuario", { method: "GET" });
+  listar(signal) {
+    return apiRequest("/api/tipos-usuario", { method: "GET", signal });
   },
   crear(payload) {
     return apiRequest("/api/tipos-usuario", { method: "POST", body: payload });

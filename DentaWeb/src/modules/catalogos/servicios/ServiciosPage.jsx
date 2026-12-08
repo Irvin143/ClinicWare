@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { BriefcaseMedical } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario';
 import { serviciosApi, clinicasApi, especialidadesApi } from '../../../services/api.js';
 
@@ -100,6 +101,13 @@ export default function ServiciosPage() {
     } else {
       console.error('Error al cargar especialidades:', resEspecialidades.reason);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await serviciosApi.listar(signal);
+    setServicios(conservarSiIgual(comoLista(data, 'servicios')));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -376,6 +384,7 @@ export default function ServiciosPage() {
       placeholderBusqueda="Buscar por nombre, descripción, tipo, especialidad o clínica..."
       datos={servicios.map(mapearServicio)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

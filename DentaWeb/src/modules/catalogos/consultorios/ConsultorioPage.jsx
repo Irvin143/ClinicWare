@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { DoorOpen } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { consultoriosApi, clinicasApi } from '../../../services/api.js';
 
@@ -96,6 +97,23 @@ export default function ConsultoriosPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const [dataConsultorios, dataClinicas] = await Promise.all([
+      consultoriosApi.listar(signal),
+      clinicasApi.listar(signal),
+    ]);
+    setConsultorios(
+      conservarSiIgual(
+        dataConsultorios?.consultorios ?? (Array.isArray(dataConsultorios) ? dataConsultorios : [])
+      )
+    );
+    setClinicas(
+      conservarSiIgual(dataClinicas?.clinicas ?? (Array.isArray(dataClinicas) ? dataClinicas : []))
+    );
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -280,6 +298,7 @@ export default function ConsultoriosPage() {
       placeholderBusqueda="Buscar por nombre o clínica..."
       datos={consultorios.map(mapearConsultorio)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

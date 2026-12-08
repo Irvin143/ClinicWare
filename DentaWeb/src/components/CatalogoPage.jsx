@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { ModalGenerico } from './ModalGenerico';
 import ModalConfirmacion from './ModalConfirmacion';
+import { INTERVALOS_REFRESCO, useAutoRefresh } from '../hooks/useAutoRefresh.js';
 import { ToastContainer } from './Toast';
 
 const REGISTROS_POR_PAGINA = 10;
@@ -131,6 +132,8 @@ export function CatalogoPage({
   datos = [],
   cargando = false,
   errorCarga = null,
+  // Refresco silencioso periódico: async (signal) => void, estable (useCallback)
+  onRefrescar,
   columnas, // opcional: [{ key, label, render? }]
   // Acciones por fila (opcionales: si no se pasan, no se muestra la columna)
   // Si lanzan un error o devuelven false, se muestra una notificación de error
@@ -153,6 +156,12 @@ export function CatalogoPage({
     accion: null,
   });
   const [toasts, setToasts] = useState([]);
+
+  // Se pausa con el modal o la confirmación abiertos para no pisar lo que se edita.
+  useAutoRefresh(onRefrescar, {
+    intervalo: INTERVALOS_REFRESCO.catalogos,
+    pausado: !onRefrescar || cargando || modalAbierto || confirmacion.isOpen,
+  });
 
   const hayAcciones = Boolean(
     onEditar || onEliminar || onReactivar || onBorrar || accionesExtra.length > 0

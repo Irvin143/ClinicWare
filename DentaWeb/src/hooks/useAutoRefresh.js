@@ -3,7 +3,12 @@ import { useEffect } from 'react';
 // Intervalos de refresco por pantalla (ms). Punto central para ajustarlos.
 export const INTERVALOS_REFRESCO = {
   agenda: 5000,
+  catalogos: 8000,
 };
+
+// Para setState: conserva la referencia anterior si los datos no cambiaron (evita re-render).
+export const conservarSiIgual = (nuevos) => (prev) =>
+  JSON.stringify(prev) === JSON.stringify(nuevos) ? prev : nuevos;
 
 const ESPERA_MAXIMA = 60000;
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Stethoscope } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { odontologosApi, clinicasApi } from '../../../services/api.js';
 import FormularioOdontologo from './FormularioOdontologo.jsx';
@@ -67,6 +68,13 @@ export default function OdontologosPage() {
     } catch (err) {
       console.error('Error al cargar especialidades:', err);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await odontologosApi.listar(signal);
+    setOdontologos(conservarSiIgual(comoLista(data, 'odontologos')));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -371,6 +379,7 @@ export default function OdontologosPage() {
       placeholderBusqueda="Buscar por nombre, cédula, correo o clínica..."
       datos={odontologos.map(mapearOdontologo)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

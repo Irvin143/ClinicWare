@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Package } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { paquetesApi } from '../../../services/api.js'; // agrega paquetesApi en este archivo
 
@@ -44,6 +45,13 @@ export default function PaquetesPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await paquetesApi.listar(signal);
+    setPaquetes(conservarSiIgual(data?.paquetes ?? (Array.isArray(data) ? data : [])));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -162,6 +170,7 @@ export default function PaquetesPage() {
       placeholderBusqueda="Buscar por nombre o descripción..."
       datos={paquetes.map(mapearPaquete)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

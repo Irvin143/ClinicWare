@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Shield } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { rolesApi } from '../../../services/api.js'; // agrega rolesApi en este archivo
 
@@ -44,6 +45,13 @@ export default function RolesPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await rolesApi.listar(signal);
+    setRoles(conservarSiIgual(data?.roles ?? (Array.isArray(data) ? data : [])));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -162,6 +170,7 @@ export default function RolesPage() {
       placeholderBusqueda="Buscar por nombre o descripción..."
       datos={roles.map(mapearRol)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}

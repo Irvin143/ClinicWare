@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { IdCard } from 'lucide-react';
 import { CatalogoPage } from '../../../components/CatalogoPage.jsx';
+import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { tiposUsuarioApi } from '../../../services/api.js'; // agrega tiposUsuarioApi en este archivo
 
@@ -42,6 +43,13 @@ export default function TiposUsuarioPage() {
     } finally {
       setCargando(false);
     }
+  }, []);
+
+  // Refresco silencioso (sin spinner); solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(async (signal) => {
+    const data = await tiposUsuarioApi.listar(signal);
+    setTipos(conservarSiIgual(data?.tipos ?? (Array.isArray(data) ? data : [])));
+    setErrorCarga(null);
   }, []);
 
   useEffect(() => {
@@ -148,6 +156,7 @@ export default function TiposUsuarioPage() {
       placeholderBusqueda="Buscar por nombre..."
       datos={tipos.map(mapearTipoUsuario)}
       cargando={cargando}
+      onRefrescar={refrescar}
       errorCarga={errorCarga}
       onEditar={handleEditar}
       onEliminar={handleEliminar}
