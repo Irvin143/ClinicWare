@@ -4,6 +4,7 @@ import { citasApi } from '../../services/api.js';
 import { BadgeEstado, etiquetaEstado } from '../../utils/estadoCita.jsx';
 import ModalDetalleCita from './ModalDetalleCita.jsx';
 import { useToasts } from '../../hooks/useToasts.js';
+import { INTERVALOS_REFRESCO, useAutoRefresh } from '../../hooks/useAutoRefresh.js';
 import { ToastContainer } from '../../components/Toast.jsx';
 import { getAuth, identidades } from '../../config/permisos.js';
 
@@ -524,6 +525,21 @@ export default function AgendaPage() {
   useEffect(() => {
     cargar();
   }, [cargar]);
+
+  // Refresco silencioso: sin spinner y solo actualiza si los datos cambiaron.
+  const refrescar = useCallback(
+    async (signal) => {
+      const nuevas = comoLista(await citasApi.listar({ desde, hasta, signal }));
+      setCitas((prev) => (JSON.stringify(prev) === JSON.stringify(nuevas) ? prev : nuevas));
+      setErrorCarga(null);
+    },
+    [desde, hasta]
+  );
+
+  useAutoRefresh(refrescar, {
+    intervalo: INTERVALOS_REFRESCO.agenda,
+    pausado: cargando || Boolean(citaAbierta),
+  });
 
   // Al cambiar de periodo, se limpia el día seleccionado.
   useEffect(() => {
