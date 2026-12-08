@@ -30,6 +30,8 @@ const motivos = [
   { id: 'otro', titulo: 'Otro incidente', desc: 'Describir abajo', icono: Plus },
 ];
 
+// Botón de foto aún sin implementar; poner en true para mostrarlo
+const MOSTRAR_FOTO_URGENCIA = false;
 const MIN_SINTOMAS = 5;
 const MAX_SINTOMAS = 1000;
 
@@ -409,6 +411,7 @@ const confirmarCita = async () => {
               onChange={(e) => cambiar('sintomas', e.target.value)}
             />
             {avisoCampo('sintomas')}
+            {MOSTRAR_FOTO_URGENCIA && (
             <button
               type="button"
               disabled
@@ -416,6 +419,7 @@ const confirmarCita = async () => {
             >
               <Camera size={18} /> Subir foto de la molestia (próximamente)
             </button>
+            )}
           </section>
         </div>
 

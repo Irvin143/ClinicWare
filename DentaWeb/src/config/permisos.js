@@ -1,3 +1,4 @@
+import { navItems } from './navegacion.js';
 // Catálogos ocultos en el front (página, ruta y backend siguen intactos).
 // Para reactivar uno, quítalo de esta lista.
 export const CATALOGOS_OCULTOS = ['/paquetes', '/roles', '/tipos-usuario', '/consultorios'];
@@ -105,6 +106,8 @@ export const puedeVer = (path, usuario) => {
   return identidades(usuario).some((i) => permitidosNorm.includes(i));
 };
 
-// Primera ruta a la que el usuario tiene acceso (para redirigir tras el login)
+// Página de inicio: el primer ítem visible del menú lateral; si no ve ninguno, la primera ruta permitida
 export const primeraRutaPermitida = (usuario) =>
-  Object.keys(PERMISOS_RUTAS).find((p) => puedeVer(p, usuario)) ?? null;
+  navItems.find((item) => puedeVer(item.path, usuario))?.path ??
+  Object.keys(PERMISOS_RUTAS).find((p) => puedeVer(p, usuario)) ??
+  null;

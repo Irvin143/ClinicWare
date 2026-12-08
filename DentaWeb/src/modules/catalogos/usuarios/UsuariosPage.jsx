@@ -5,6 +5,7 @@ import { conservarSiIgual } from '../../../hooks/useAutoRefresh.js';
 import { ChecklistContrasena, errorContrasena } from '../../../components/ChecklistContrasena.jsx';
 import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../../components/avisosFormulario.jsx';
 import { avisoTelefonoOcupado } from '../../../utils/telefonoCompartido.js';
+import { formatearEtiqueta } from '../../../utils/formatearEtiqueta.js';
 import {
   usuariosApi,
   paquetesApi,
@@ -78,8 +79,8 @@ const nombreOdontologo = (o) =>
 const mapearUsuario = (u) => ({
   id: u.id_usuario,
   correo: u.correo,
-  tipo: u.tipo,
-  paquete: u.nombre_paquete,
+  tipo: u.tipo && formatearEtiqueta(u.tipo),
+  paquete: u.nombre_paquete && formatearEtiqueta(u.nombre_paquete),
   estado: u.activo ? 'Activo' : 'Inactivo',
 });
 
@@ -382,7 +383,7 @@ export default function UsuariosPage() {
               <option value="">Selecciona un tipo</option>
               {opcionesTipo.map((t) => (
                 <option key={t.id_tipo_usuario} value={t.id_tipo_usuario}>
-                  {t.nombre}
+                  {formatearEtiqueta(t.nombre)}
                 </option>
               ))}
             </select>
@@ -405,7 +406,7 @@ export default function UsuariosPage() {
                 <option value="">Sin paquete</option>
                 {opcionesPaquete.map((p) => (
                   <option key={p.id_paquete} value={p.id_paquete}>
-                    {p.nombre}
+                    {formatearEtiqueta(p.nombre)}
                   </option>
                 ))}
               </select>

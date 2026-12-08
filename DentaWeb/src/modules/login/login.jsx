@@ -9,6 +9,9 @@ import { borrarSesion, getAuth, guardarSesion, primeraRutaPermitida } from "../.
 
 let avisoCierreHasta = 0;
 
+// Recuperación de contraseña oculta por ahora; poner en true para mostrar el enlace
+const MOSTRAR_RECUPERAR_CONTRASENA = false;
+
 const DentalWebLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -267,12 +270,14 @@ const DentalWebLogin = () => {
                 Mantener sesión iniciada
               </span>
             </label>
+            {MOSTRAR_RECUPERAR_CONTRASENA && (
             <Link
               to="/recuperar-contrasena"
               className="text-xs font-medium text-login-active transition-colors hover:text-primary-container sm:text-sm"
             >
               ¿Olvidaste tu contraseña?
             </Link>
+            )}
           </div>
 
           {/* Submit Button */}
