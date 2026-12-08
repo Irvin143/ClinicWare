@@ -85,7 +85,7 @@ export const enviarSolicitud = async (idUsuario, datos) => {
 
     // El correo al equipo ES la solicitud: si falla, el paciente debe saberlo
     try {
-        await enviarSolicitudCambioAlEquipo(solicitud);
+        enviarSolicitudCambioAlEquipo(solicitud);
     } catch (err) {
         console.error(`[solicitudes] no se pudo avisar al equipo (paciente ${paciente.id_paciente}): ${err.message}`);
         throw new ErrorSolicitud(502, 'No pudimos enviar tu solicitud. Inténtalo de nuevo.');

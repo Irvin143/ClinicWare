@@ -419,23 +419,6 @@ export default function ModalDetalleCita({ cita, onCerrar, onGuardado, onReagend
                     Reagendar cita
                   </button>
                 )}
-
-                {puedeMarcarLlegada && (
-                  <button
-                    type="button"
-                    onClick={alternarLlegada}
-                    disabled={marcando || guardando}
-                    aria-pressed={enSala}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
-                      enSala
-                        ? 'border-cyan-300 bg-cyan-50 text-cyan-900 dark:border-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-200'
-                        : 'border-outline-variant text-on-surface hover:bg-surface-container'
-                    }`}
-                  >
-                    <DoorOpen size={16} aria-hidden="true" />
-                    {marcando ? 'Guardando…' : enSala ? 'En sala (deshacer)' : 'Paciente en sala'}
-                  </button>
-                )}
               </div>
             )}
 

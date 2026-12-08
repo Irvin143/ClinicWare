@@ -276,29 +276,33 @@ const armarCorreo = ({ titulo, saludo, parrafos = [], filas = [], motivos = [], 
 // Aviso al equipo de la clínica: llegó una nueva solicitud.
 // solicitud: { nombre_paciente, correo_paciente, odontologo_actual, motivos (ids), comentario }
 export const enviarSolicitudCambioAlEquipo = async (solicitud) => {
-    const destino = process.env.MAIL_SOLICITUDES || process.env.MAIL_FROM || process.env.SMTP_USER;
-    const { texto, html } = armarCorreo({
-        titulo: 'Nueva solicitud de cambio de odontólogo',
-        saludo: 'Hola,',
-        parrafos: ['Un paciente solicitó cambiar de odontólogo. Estos son los datos:'],
-        filas: [
-            ['Paciente', solicitud.nombre_paciente],
-            ['Correo', solicitud.correo_paciente],
-            ['Odontólogo actual', solicitud.odontologo_actual || 'Sin odontólogo asignado'],
-            ['Fecha de solicitud', fechaHoraLegible()],
-        ],
-        motivos: motivosLegibles(solicitud.motivos),
-        comentario: solicitud.comentario,
-        pie: 'Puedes responder este correo para escribirle directamente al paciente.',
-    });
+    try {
+        const destino = process.env.MAIL_SOLICITUDES || process.env.MAIL_FROM || process.env.SMTP_USER;
+        const { texto, html } = armarCorreo({
+            titulo: 'Nueva solicitud de cambio de odontólogo',
+            saludo: 'Hola,',
+            parrafos: ['Un paciente solicitó cambiar de odontólogo. Estos son los datos:'],
+            filas: [
+                ['Paciente', solicitud.nombre_paciente],
+                ['Correo', solicitud.correo_paciente],
+                ['Odontólogo actual', solicitud.odontologo_actual || 'Sin odontólogo asignado'],
+                ['Fecha de solicitud', fechaHoraLegible()],
+            ],
+            motivos: motivosLegibles(solicitud.motivos),
+            comentario: solicitud.comentario,
+            pie: 'Puedes responder este correo para escribirle directamente al paciente.',
+        });
 
-    await enviarCorreo({
-        para: destino,
-        asunto: `Solicitud de cambio de odontólogo: ${solicitud.nombre_paciente ?? 'paciente'}`,
-        texto,
-        html,
-        responderA: solicitud.correo_paciente,
-    });
+        await enviarCorreo({
+            para: destino,
+            asunto: `Solicitud de cambio de odontólogo: ${solicitud.nombre_paciente ?? 'paciente'}`,
+            texto,
+            html,
+            responderA: solicitud.correo_paciente,
+        });
+    } catch (error) {
+        console.error('[correo] no se pudo enviar la solicitud:', error.message);
+    }
 };
 
 // Acuse al paciente: recibimos su solicitud.
