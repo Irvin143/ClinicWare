@@ -87,15 +87,30 @@ app.use('/api/expedientes', expedienteRoutes);
 import misEstudiosRoutes from './routes/expediente/misEstudiosRutas.js';
 app.use('/api/mis-estudios', misEstudiosRoutes);
 
+// Errores de body-parser (vienen con err.type y mensaje en inglés).
+const ERRORES_BODY_PARSER = {
+    'entity.too.large': 'El archivo es demasiado grande para enviarse.',
+    'entity.parse.failed': 'La información enviada no tiene un formato válido.',
+    'entity.verify.failed': 'La información enviada no tiene un formato válido.',
+    'request.aborted': 'La solicitud se interrumpió. Inténtalo de nuevo.',
+    'request.size.invalid': 'La solicitud llegó incompleta. Inténtalo de nuevo.',
+    'encoding.unsupported': 'La información enviada no tiene un formato válido.',
+    'charset.unsupported': 'La información enviada no tiene un formato válido.',
+    'parameters.too.many': 'La solicitud tiene demasiados datos.',
+};
+
 app.use((err, req, res, next) => {
-    if (err.type === 'entity.too.large') {
-        return res.status(413).json({ error: 'El archivo es demasiado grande.' });
+    const status = Number(err.status ?? err.statusCode);
+    if (ERRORES_BODY_PARSER[err.type]) {
+        return res.status(status || 400).json({ error: ERRORES_BODY_PARSER[err.type] });
     }
-    if (err.status) {
-        return res.status(err.status).json({ error: err.message });
+    // Los services lanzan errores 4xx con mensaje propio en español; el resto no se expone.
+    if (status >= 400 && status < 500 && !err.type) {
+        const mensaje = String(err.message ?? '').trim() || 'No se pudo procesar la solicitud';
+        return res.status(status).json({ error: /[.!?]$/.test(mensaje) ? mensaje : `${mensaje}.` });
     }
     console.error(err);
-    res.status(500).json({ error: 'Error interno del servidor' });
+    res.status(500).json({ error: 'Ocurrió un error inesperado. Inténtalo de nuevo más tarde.' });
 });
 
 const PUERTO = 3001;

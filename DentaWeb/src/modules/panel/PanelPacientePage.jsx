@@ -16,6 +16,7 @@ import AgendarCitaView from './AgendarCitaView';
 import UrgenciaView from './UrgenciaView';
 import { fechaCorta, hora, mayuscula } from './misCita/Utils.js';
 import { BadgeEstado, etiquetaEstado } from '../../utils/estadoCita.jsx';
+import { nombreOdontologoVisible } from '../../utils/odontologoUrgencia.js';
 
 const botonPrimario =
   'flex cursor-pointer justify-center items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm shadow-teal-600/20 transition-colors hover:bg-teal-700';
@@ -59,7 +60,7 @@ function adaptarCita(c) {
     idSede: c.id_sede,
     fecha,
     motivo: c.motivo ?? 'Consulta',
-    doctor: c.doctor ?? '—',
+    doctor: nombreOdontologoVisible(c.id_odontologo, c.doctor ?? '—'),
     sede: String(c.sede ?? '').trim() || '—',
     estado: etiquetaEstado(c.estado) || 'Sin estado',
   };

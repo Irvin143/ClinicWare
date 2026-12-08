@@ -42,11 +42,18 @@ export async function apiRequest(endpoint, options = {}) {
       : JSON.stringify(body);
 
   const token = obtenerToken();
+  const { signal } = requestOptions;
+  // shortcut: sin AbortSignal.any (navegadores anteriores a 2024) no hay timeout; basta con quitarlo si deja de importar.
+  const senal = typeof AbortSignal.any === "function"
+    ? AbortSignal.any([signal, AbortSignal.timeout(TIEMPO_LIMITE_MS)].filter(Boolean))
+    : signal;
 
   let response;
+  let responseText;
   try {
     response = await fetch(url, {
       ...requestOptions,
+      signal: senal,
       headers: {
         "Content-Type": "application/json",
         ...(token && { Authorization: `Bearer ${token}` }),
@@ -54,40 +61,55 @@ export async function apiRequest(endpoint, options = {}) {
       },
       body: requestBody,
     });
+    responseText = await response.text();
   } catch (err) {
-    if (err instanceof TypeError) {
-      throw new ApiError(
-        "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
-      );
-    }
-    throw err;
+    // Cancelación pedida por quien llama: se respeta tal cual (los componentes la ignoran).
+    if (signal?.aborted) throw err;
+    throw new ApiError(
+      err?.name === "TimeoutError"
+        ? MENSAJES_API.tiempo
+        : MENSAJES_API.conexion
+    );
   }
 
-  const responseText = await response.text();
   let data = null;
-
   if (responseText) {
     try {
       data = JSON.parse(responseText);
     } catch {
-      data = responseText;
+      data = responseText; // texto plano o HTML (Vercel, proxy): nunca se muestra
     }
   }
 
   if (!response.ok) {
-    const message = typeof data === "object" && data?.error
-      ? data.error
-      : typeof data === "object" && data?.message
-        ? data.message
-        : response.statusText || "Error en la solicitud";
-
-    throw new ApiError(message, {
-      status: response.status,
-      data,
-    });
+    const propio = data && typeof data === "object" && (data.error || data.message);
+    throw new ApiError(
+      typeof propio === "string" && propio.trim()
+        ? propio
+        : mensajePorEstado(response.status),
+      { status: response.status, data }
+    );
   }
 
   return data;
+}
+
+const TIEMPO_LIMITE_MS = 60_000; // holgado para subir estudios de hasta 3 MB
+
+const MENSAJES_API = {
+  conexion: "No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+  tiempo: "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
+};
+
+function mensajePorEstado(status) {
+  if (status === 413) return "El archivo es demasiado grande para enviarse.";
+  if (status === 408 || status === 504) return MENSAJES_API.tiempo;
+  if (status === 401) return "Tu sesión no es válida. Inicia sesión de nuevo.";
+  if (status === 403) return "No tienes permiso para realizar esta acción.";
+  if (status === 404) return "No encontramos lo que buscabas.";
+  if (status === 429) return "Hiciste demasiadas solicitudes. Espera un momento e inténtalo de nuevo.";
+  if (status >= 500) return "El servidor no está disponible en este momento. Inténtalo más tarde.";
+  return "No se pudo completar la solicitud. Inténtalo de nuevo.";
 }
 
 export const authApi = {

@@ -4,6 +4,7 @@ import { ArrowLeft, X } from "lucide-react";
 import { salaApi } from "../../services/api.js";
 import { getAuth, primeraRutaPermitida } from "../../config/permisos.js";
 import { NOMBRE_PESTANA_SALA } from "../../utils/pantallaSala.js";
+import { nombreOdontologoVisible } from "../../utils/odontologoUrgencia.js";
 
 const MS_OCULTAR_VOLVER = 3000;
 
@@ -169,7 +170,7 @@ export default function PantallaSala() {
 
         return (
           <section className="grid gap-[1.5vh]" key={d.idodontologo}>
-            <h2 className="text-[clamp(1.3rem,2.2vw,2rem)] text-[#4F6B66]">{d.nombre}</h2>
+            <h2 className="text-[clamp(1.3rem,2.2vw,2rem)] text-[#4F6B66]">{nombreOdontologoVisible(d.idodontologo, d.nombre)}</h2>
 
             <div
               className={`flex min-h-[24vh] flex-col justify-center rounded-3xl px-[2.5vw] py-[3vh] ${

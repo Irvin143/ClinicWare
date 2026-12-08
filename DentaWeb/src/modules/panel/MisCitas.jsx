@@ -22,6 +22,7 @@ import ReagendarCitaModal from './misCita/ModalReagendar.jsx';
 import { ToastContainer } from '../../components/Toast.jsx';
 import { fechaCorta, fechaLarga, hora, mayuscula } from './misCita/Utils.js';
 import { BadgeEstado, etiquetaEstado } from '../../utils/estadoCita.jsx';
+import { nombreOdontologoVisible } from '../../utils/odontologoUrgencia.js';
 
 /* ---------- Constantes ---------- */
 
@@ -80,7 +81,7 @@ function adaptarCita(c) {
     idServicio: c.id_servicio ?? c.servicio?.id_servicio ?? null,
     fecha,
     motivo: c.motivo ?? 'Consulta',
-    doctor: c.doctor ?? '—',
+    doctor: nombreOdontologoVisible(c.id_odontologo ?? c.odontologo?.id_odontologo, c.doctor ?? '—'),
     estado: etiquetaEstado(c.estado) || 'Sin estado',
     esUrgencia: normalizar(c.tipo).includes('urgencia') || normalizar(c.motivo).includes('urgencia'),
   };

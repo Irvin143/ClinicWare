@@ -27,6 +27,7 @@ import { AvisoCampo, AvisoGeneral, scrollAlPrimerCampo } from '../../components/
 import { useToasts } from '../../hooks/useToasts.js';
 import { expedientesApi } from '../../services/api.js';
 import { abrirArchivoBase64 } from '../../utils/helpers.js';
+import { nombreOdontologoVisible } from '../../utils/odontologoUrgencia.js';
 
 const LOCALE = 'es-MX';
 const ZONA = 'America/Mazatlan';
@@ -312,7 +313,14 @@ export default function ExpedientePage() {
     };
   }, [idPaciente, idValido, clave]);
 
-  const citas = useMemo(() => expediente?.citas ?? [], [expediente]);
+  const citas = useMemo(
+    () =>
+      (expediente?.citas ?? []).map((c) => ({
+        ...c,
+        odontologo: nombreOdontologoVisible(c.id_odontologo, c.odontologo),
+      })),
+    [expediente]
+  );
 
   // El select de servicio solo ofrece los servicios que aparecen en el historial
   const servicios = useMemo(() => {

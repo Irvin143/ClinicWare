@@ -9,6 +9,7 @@ import { avisoTelefonoOcupado } from '../../../utils/telefonoCompartido.js';
 import { pacientesApi, odontologosApi } from '../../../services/api.js';
 import { getAuth, identidades } from '../../../config/permisos.js';
 import { CampoContrasena } from '../../../utils/utils.jsx'; // ajusta la ruta
+import { nombreOdontologoVisible } from '../../../utils/odontologoUrgencia.js';
 
 
 // Mobile: compacto. Desktop (md:): más amplio y cómodo
@@ -57,7 +58,7 @@ const mapearPaciente = (p) => ({
   ape_mat: p.ape_mat,
   telefono: p.telefono,
   correo: p.correo,
-  odontologo: p.nombre_odontologo,
+  odontologo: nombreOdontologoVisible(p.id_odontologo, p.nombre_odontologo),
   expediente: p.id_expediente,
   estado: p.activo ? 'Activo' : 'Inactivo',
 });

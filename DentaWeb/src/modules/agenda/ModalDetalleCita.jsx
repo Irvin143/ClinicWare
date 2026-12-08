@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, ArrowRight, Calendar, CalendarClock, Clock, DoorOpen, Hospital, Stethoscope, User, X } from 'lucide-react';
 import { BadgeEstado, OPCIONES_ESTADO_CITA, etiquetaEstado, estadoParaApi } from '../../utils/estadoCita.jsx';
+import { nombreOdontologoVisible } from '../../utils/odontologoUrgencia.js';
 import { citasApi } from '../../services/api.js';
 import ModalConfirmacion from '../../components/ModalConfirmacion.jsx';
 import { ToastContainer } from '../../components/Toast.jsx';
@@ -293,7 +294,10 @@ export default function ModalDetalleCita({ cita, onCerrar, onGuardado, onReagend
       idServicio: cita.id_servicio ?? null,
       fecha: Number.isNaN(fechaActual.getTime()) ? parseYmd(cita.fecha) : fechaActual,
       motivo: textoOpcional(cita.servicio) ?? textoOpcional(cita.tipo) ?? 'Cita',
-      doctor: nombreCompleto(cita.odontologo, 'el odontólogo'),
+      doctor: nombreOdontologoVisible(
+        cita.odontologo?.id_odontologo,
+        nombreCompleto(cita.odontologo, 'el odontólogo')
+      ),
     };
   }, [cita, idSede]);
 
@@ -383,7 +387,7 @@ export default function ModalDetalleCita({ cita, onCerrar, onGuardado, onReagend
               <InfoFila
                 icono={<User size={15} />}
                 etiqueta="Odontólogo"
-                valor={nombreCompleto(cita.odontologo, null)}
+                valor={nombreOdontologoVisible(cita.odontologo?.id_odontologo, nombreCompleto(cita.odontologo, null))}
               />
               <InfoFila
                 icono={<Hospital size={15} />}

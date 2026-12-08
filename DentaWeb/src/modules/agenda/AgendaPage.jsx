@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { citasApi } from '../../services/api.js';
 import { BadgeEstado, etiquetaEstado } from '../../utils/estadoCita.jsx';
+import { nombreOdontologoVisible } from '../../utils/odontologoUrgencia.js';
 import ModalDetalleCita from './ModalDetalleCita.jsx';
 import { useToasts } from '../../hooks/useToasts.js';
 import { INTERVALOS_REFRESCO, useAutoRefresh } from '../../hooks/useAutoRefresh.js';
@@ -127,7 +128,10 @@ const nombrePaciente = (paciente) =>
   'Paciente';
 
 const nombreOdontologo = (odontologo) =>
-  [odontologo?.nombre, odontologo?.ape_pat].filter(Boolean).join(' ').trim() || 'Odontólogo';
+  nombreOdontologoVisible(
+    odontologo?.id_odontologo,
+    [odontologo?.nombre, odontologo?.ape_pat].filter(Boolean).join(' ').trim() || 'Odontólogo'
+  );
 
 const nombreClinica = (clinica) => String(clinica?.nombre ?? '').trim() || 'Clínica';
 
