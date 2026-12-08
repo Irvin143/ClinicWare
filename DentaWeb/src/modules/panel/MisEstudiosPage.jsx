@@ -58,7 +58,7 @@ const claseCampo = (error) =>
 
 function Acciones({ estudio, onVer, onEliminar, descargando }) {
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex flex-wrap items-center gap-1">
       <button
         type="button"
         onClick={() => onVer(estudio)}
@@ -196,7 +196,7 @@ export default function MisEstudiosPage() {
 
   return (
     <section className="flex flex-col gap-6 p-4 md:p-8">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-4 @xl:flex-row @xl:items-end @xl:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-on-surface">Mis estudios</h1>
           <p className="text-sm text-on-surface-variant">
@@ -241,7 +241,7 @@ export default function MisEstudiosPage() {
         ) : (
           <>
             {/* Escritorio: tabla */}
-            <table className="hidden w-full text-left text-sm md:table">
+            <table className="hidden w-full text-left text-sm @3xl:table">
               <thead className="border-b border-outline-variant bg-surface-container text-xs uppercase tracking-wide text-on-surface-variant">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Archivo</th>
@@ -256,8 +256,8 @@ export default function MisEstudiosPage() {
                   return (
                     <tr key={estudio.id} className="text-on-surface">
                       <td className="px-5 py-3.5">
-                        <span className="inline-flex items-center gap-3 font-medium">
-                          <span className="rounded-lg bg-primary/10 p-2 text-primary">
+                        <span className="inline-flex items-center gap-3 font-medium wrap-anywhere">
+                          <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
                             <Icono size={18} aria-hidden="true" />
                           </span>
                           {estudio.nombre_archivo}
@@ -280,13 +280,13 @@ export default function MisEstudiosPage() {
             </table>
 
             {/* Móvil: tarjetas */}
-            <ul className="divide-y divide-outline-variant md:hidden">
+            <ul className="divide-y divide-outline-variant @3xl:hidden">
               {estudios.map((estudio) => {
                 const Icono = iconoArchivo(estudio.mime);
                 return (
                   <li key={estudio.id} className="flex flex-col gap-3 p-4">
                     <div className="flex items-start gap-3">
-                      <span className="rounded-lg bg-primary/10 p-2 text-primary">
+                      <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
                         <Icono size={18} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">

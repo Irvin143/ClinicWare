@@ -453,7 +453,7 @@ export function CatalogoPage({
             aria-label={
               ordenandoPorRecientes && orden.direccion === 'asc' ? 'Más antiguos' : 'Más recientes'
             }
-            className={`hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm outline-none transition-all focus:ring-2 focus:ring-teal-500/20 md:flex ${
+            className={`hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm outline-none transition-all focus:ring-2 focus:ring-teal-500/20 @5xl:flex ${
               ordenandoPorRecientes
                 ? 'bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-400'
                 : 'bg-slate-50 text-slate-700 hover:text-slate-800 dark:bg-surface-container dark:text-on-surface dark:hover:text-on-surface'
@@ -464,7 +464,7 @@ export function CatalogoPage({
               (orden.direccion === 'asc' ? <ArrowUp size={16} /> : <ArrowDown size={16} />)}
           </button>
 
-          <div className="flex shrink-0 items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 @5xl:hidden">
             <select
               aria-label="Ordenar por"
               value={ordenandoPorRecientes ? ORDEN_RECIENTES : (columnaOrden ?? '')}
@@ -501,7 +501,7 @@ export function CatalogoPage({
         <main className="flex flex-col gap-4">
           <figure className="m-0 overflow-hidden rounded-2xl border border-slate-200 dark:border-outline-variant bg-white dark:bg-on-primary shadow-sm">
             {/* Escritorio: tabla */}
-            <section className="hidden overflow-x-hidden md:block">
+            <section className="hidden overflow-x-hidden @5xl:block">
               <table className="w-full min-w-full table-fixed border-separate border-spacing-0 text-left text-sm text-slate-600 dark:text-on-surface-variant">
                 <thead className="border-b border-slate-200 dark:border-outline-variant bg-slate-50 dark:bg-surface-container text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-on-surface-variant">
                   <tr>
@@ -641,7 +641,7 @@ export function CatalogoPage({
             </section>
 
             {/* Mobile: tarjetas */}
-            <ul className="m-0 list-none divide-y divide-slate-100 dark:divide-outline-variant p-0 md:hidden">
+            <ul className="m-0 list-none divide-y divide-slate-100 dark:divide-outline-variant p-0 @5xl:hidden">
               {cargando || errorCarga || totalRegistros === 0 ? (
                 <li className={`px-4 py-12 text-center text-sm ${claseTextoTabla}`}>
                   {textoTabla}
@@ -654,7 +654,7 @@ export function CatalogoPage({
                   >
                     <dl className="m-0 grid gap-2">
                       {cols.map((col) => (
-                        <div key={col.key} className="grid grid-cols-[6.5rem_1fr] gap-3 text-sm">
+                        <div key={col.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 text-sm">
                           <dt
                             className={`text-xs font-semibold uppercase tracking-wider ${estaInactiva(fila) ? 'text-slate-400 dark:text-outline' : 'text-slate-500 dark:text-on-surface-variant'}`}
                           >
@@ -676,7 +676,7 @@ export function CatalogoPage({
                     </dl>
 
                     {hayAcciones && (
-                      <div className="mt-3 flex items-center justify-end gap-2">
+                      <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
                         {accionesExtra.map(({ icono: Icono, titulo: tituloAccion, onClick }) => (
                           <button
                             key={tituloAccion}

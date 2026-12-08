@@ -262,8 +262,8 @@ function Esqueleto() {
     <div className="flex flex-col gap-6" aria-busy="true" aria-label="Cargando expediente">
       <div className={`${bloque} h-28`} />
       <div className={`${bloque} h-40`} />
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className={`${bloque} h-80 lg:col-span-2`} />
+      <div className="grid gap-6 @5xl:grid-cols-3">
+        <div className={`${bloque} h-80 @5xl:col-span-2`} />
         <div className={`${bloque} h-80`} />
       </div>
     </div>
@@ -448,8 +448,8 @@ export default function ExpedientePage() {
     contenido = (
       <>
         {/* Cabecera del paciente */}
-        <section className={`${claseTarjeta} flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between`}>
-          <div className="flex items-center gap-4">
+        <section className={`${claseTarjeta} flex flex-col gap-4 p-5 @2xl:flex-row @2xl:items-center @2xl:justify-between`}>
+          <div className="flex min-w-0 items-center gap-4">
             <span
               aria-hidden="true"
               className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary"
@@ -458,7 +458,7 @@ export default function ExpedientePage() {
             </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">Paciente</p>
-              <p className="text-xl font-bold text-on-surface">{nombreCompleto(paciente)}</p>
+              <p className="text-xl font-bold wrap-break-word text-on-surface">{nombreCompleto(paciente)}</p>
               {paciente.telefono && (
                 <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-on-surface-variant">
                   <Phone size={14} aria-hidden="true" /> {telefonoLegible(paciente.telefono)}
@@ -466,7 +466,7 @@ export default function ExpedientePage() {
               )}
             </div>
           </div>
-          <dl className="grid grid-cols-2 gap-3 sm:flex sm:gap-6">
+          <dl className="grid shrink-0 grid-cols-2 gap-3 @2xl:flex @2xl:gap-6">
             <div className="rounded-xl bg-surface-container px-4 py-2.5">
               <dt className="text-xs text-on-surface-variant">N.º de expediente</dt>
               <dd className="text-lg font-bold tabular-nums text-on-surface">
@@ -475,7 +475,7 @@ export default function ExpedientePage() {
             </div>
             <div className="rounded-xl bg-surface-container px-4 py-2.5">
               <dt className="text-xs text-on-surface-variant">Fecha de apertura</dt>
-              <dd className="text-sm font-semibold text-on-surface sm:mt-1">
+              <dd className="text-sm font-semibold text-on-surface @2xl:mt-1">
                 {fechaRegistro(expediente.fecha_apertura) || '—'}
               </dd>
             </div>
@@ -499,7 +499,7 @@ export default function ExpedientePage() {
               </button>
             )}
           </TituloTarjeta>
-          <div className="grid gap-4 p-5 md:grid-cols-2">
+          <div className="grid gap-4 p-5 @2xl:grid-cols-2">
             <div className="rounded-xl border border-outline-variant p-4">
               <TextoClinico titulo="Antecedentes médicos" texto={expediente.antecedentes_medicos} />
             </div>
@@ -518,9 +518,9 @@ export default function ExpedientePage() {
           </div>
         </section>
 
-        <div className="grid items-start gap-6 lg:grid-cols-3">
+        <div className="grid items-start gap-6 @5xl:grid-cols-3">
           {/* Historial clínico */}
-          <section className={`${claseTarjeta} lg:col-span-2`}>
+          <section className={`${claseTarjeta} @container @5xl:col-span-2`}>
             <TituloTarjeta
               icono={History}
               titulo="Historial clínico"
@@ -537,7 +537,7 @@ export default function ExpedientePage() {
               </EstadoVacio>
             ) : (
               <>
-                <search className="grid gap-3 border-b border-outline-variant px-5 py-4 sm:grid-cols-[1fr_1fr_1.4fr_auto] sm:items-end">
+                <search className="grid gap-3 border-b border-outline-variant px-5 py-4 @xl:grid-cols-[1fr_1fr_1.4fr_auto] @xl:items-end">
                   <div>
                     <label htmlFor="filtro-desde" className="mb-1 block text-xs font-medium text-on-surface-variant">
                       Desde
@@ -613,7 +613,7 @@ export default function ExpedientePage() {
                           className="w-full cursor-pointer rounded-xl border border-outline-variant bg-on-primary p-4 text-left transition-colors hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 motion-reduce:transition-none"
                         >
                           <div className="flex items-start justify-between gap-3">
-                            <div>
+                            <div className="min-w-0">
                               <p className="text-sm font-semibold text-on-surface">{fechaLarga(cita.fecha)}</p>
                               <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-on-surface-variant">
                                 <Clock size={12} aria-hidden="true" /> {rangoHora(cita)}

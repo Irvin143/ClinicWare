@@ -348,7 +348,7 @@ function TarjetaCita({ cita, onAbrir }) {
 
 function PanelDia({ ymd, citas, onAbrir }) {
   return (
-    <aside className="flex min-w-0 flex-col rounded-2xl border border-outline-variant bg-on-primary shadow-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)]">
+    <aside className="flex min-w-0 flex-col rounded-2xl border border-outline-variant bg-on-primary shadow-sm @6xl:sticky @6xl:top-4 @6xl:max-h-[calc(100vh-2rem)]">
       {ymd ? (
         <>
           <div className="border-b border-outline-variant p-4">
@@ -385,7 +385,7 @@ function VistaMes({ celdas, mesVisible, hoyYmd, citasPorDia, seleccionado, onSel
 
   return (
     <>
-      <div className="hidden grid-cols-7 border-b border-outline-variant lg:grid">
+      <div className="hidden grid-cols-7 border-b border-outline-variant @2xl:grid">
         {DIAS_CABECERA.map((etiqueta) => (
           <div
             key={etiqueta}
@@ -396,7 +396,7 @@ function VistaMes({ celdas, mesVisible, hoyYmd, citasPorDia, seleccionado, onSel
         ))}
       </div>
 
-      <div className="hidden lg:grid lg:grid-cols-7">
+      <div className="hidden @2xl:grid @2xl:grid-cols-7">
         {celdas.map((dia) => {
           const ymd = aYmd(dia);
           const pertenece = enMes(dia);
@@ -418,7 +418,7 @@ function VistaMes({ celdas, mesVisible, hoyYmd, citasPorDia, seleccionado, onSel
         })}
       </div>
 
-      <div className="flex flex-col divide-y divide-outline-variant lg:hidden">
+      <div className="flex flex-col divide-y divide-outline-variant @2xl:hidden">
         {celdas.filter(enMes).map((dia) => {
           const ymd = aYmd(dia);
           const esPasado = ymd < hoyYmd;
@@ -444,7 +444,7 @@ function VistaMes({ celdas, mesVisible, hoyYmd, citasPorDia, seleccionado, onSel
 
 function VistaSemana({ dias, hoyYmd, citasPorDia, seleccionado, onSeleccionar }) {
   return (
-    <div className="flex flex-col divide-y divide-outline-variant lg:grid lg:grid-cols-7 lg:divide-x lg:divide-y-0">
+    <div className="flex flex-col divide-y divide-outline-variant @2xl:grid @2xl:grid-cols-7 @2xl:divide-x @2xl:divide-y-0">
       {dias.map((dia, i) => {
         const ymd = aYmd(dia);
         const esPasado = ymd < hoyYmd;
@@ -459,7 +459,7 @@ function VistaSemana({ dias, hoyYmd, citasPorDia, seleccionado, onSeleccionar })
             maxLineas={6}
             etiqueta={DIAS_CABECERA[i]}
             onSeleccionar={onSeleccionar}
-            className="w-full lg:min-h-[10rem]"
+            className="w-full @2xl:min-h-[10rem]"
           />
         );
       })}
@@ -478,7 +478,7 @@ function VistaDia({ dia, hoyYmd, citasDelDia }) {
       seleccionada
       maxLineas={50}
       etiqueta={DIAS_CABECERA[(dia.getDay() + 6) % 7]}
-      className="min-h-[12rem] w-full"
+      className="min-h-[12rem] w-full rounded-[calc(var(--radius-2xl)-1px)]"
     />
   );
 }
@@ -727,8 +727,8 @@ export default function AgendaPage() {
       </div>
 
       {/* Calendario a la izquierda + panel de citas a la derecha (siempre reservado) */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-outline-variant bg-on-primary shadow-sm">
+      <div className="grid items-start gap-6 @6xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="@container min-w-0 overflow-hidden rounded-2xl border border-outline-variant bg-on-primary shadow-sm">
           {cargando ? (
             <p className="px-5 py-12 text-center text-sm text-on-surface-variant">Cargando...</p>
           ) : errorCarga ? (
