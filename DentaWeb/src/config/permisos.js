@@ -1,3 +1,7 @@
+// Catálogos ocultos en el front (página, ruta y backend siguen intactos).
+// Para reactivar uno, quítalo de esta lista.
+export const CATALOGOS_OCULTOS = ['/paquetes', '/roles', '/tipos-usuario', '/consultorios'];
+
 // Qué paquetes/roles pueden ver cada catálogo.
 // No importan mayúsculas, acentos ni espacios extra: "Odontólogo" = "odontologo".
 export const PERMISOS_RUTAS = {
@@ -94,6 +98,7 @@ export const identidades = (usuario) =>
 
 // ¿Puede el usuario ver esta ruta?
 export const puedeVer = (path, usuario) => {
+  if (CATALOGOS_OCULTOS.includes(path)) return false;
   const permitidos = PERMISOS_RUTAS[path];
   if (!permitidos) return false; // ruta sin regla: denegada por defecto
   const permitidosNorm = permitidos.map(limpiar);

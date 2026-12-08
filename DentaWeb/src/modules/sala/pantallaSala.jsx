@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, X } from "lucide-react";
 import { salaApi } from "../../services/api.js";
+import { getAuth, primeraRutaPermitida } from "../../config/permisos.js";
+
+const MS_OCULTAR_VOLVER = 3000;
 
 function ding() {
   try {
@@ -25,6 +30,36 @@ export default function PantallaSala() {
   const [estado, setEstado] = useState(null);
   const [sonido, setSonido] = useState(false);
   const previos = useRef({}); // idodontologo -> paciente llamado (para detectar cambios)
+
+  // "Volver" solo con sesión: abierta con ?key= en una TV no hay a dónde volver
+  const navigate = useNavigate();
+  const [auth] = useState(getAuth);
+  const [volverVisible, setVolverVisible] = useState(true);
+  const [volverOculto, setVolverOculto] = useState(false);
+
+  useEffect(() => {
+    if (!auth) return;
+    let temporizador;
+    const mostrar = (e) => {
+      if (e.key === "Escape") setVolverOculto(false);
+      setVolverVisible(true);
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => setVolverVisible(false), MS_OCULTAR_VOLVER);
+    };
+    const eventos = ["mousemove", "pointerdown", "touchstart", "keydown"];
+    eventos.forEach((ev) => window.addEventListener(ev, mostrar, { passive: true }));
+    temporizador = setTimeout(() => setVolverVisible(false), MS_OCULTAR_VOLVER);
+    return () => {
+      clearTimeout(temporizador);
+      eventos.forEach((ev) => window.removeEventListener(ev, mostrar));
+    };
+  }, [auth]);
+
+  const volver = () => {
+    // idx lo guarda React Router; 0 = no hay página previa (p. ej. abierta en pestaña nueva)
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate(primeraRutaPermitida(auth.usuario) ?? "/", { replace: true });
+  };
 
   useEffect(() => {
     if (key || !idClinica) return;
@@ -69,6 +104,31 @@ export default function PantallaSala() {
 
   return (
     <main className="grid min-h-screen content-start gap-[3vh] bg-[#EEF4F2] px-[4vw] py-[3vh] font-['Atkinson_Hyperlegible',system-ui,sans-serif] text-[#10302C] grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))]">
+      {auth && !volverOculto && (
+        <div
+          className={`fixed left-3 top-3 z-10 flex items-center gap-1 transition-opacity duration-500 motion-reduce:transition-none focus-within:opacity-100 hover:opacity-100 ${
+            volverVisible ? "opacity-40" : "pointer-events-none opacity-0"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={volver}
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#10302C] px-3 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10302C]"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Volver
+          </button>
+          <button
+            type="button"
+            onClick={() => setVolverOculto(true)}
+            aria-label="Ocultar botón Volver (Esc lo muestra de nuevo)"
+            title="Ocultar (Esc lo muestra de nuevo)"
+            className="cursor-pointer rounded-full bg-[#10302C] p-1.5 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10302C]"
+          >
+            <X className="size-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
       {!sonido && (
         <button
           className="fixed bottom-4 right-4 z-10 cursor-pointer rounded-xl bg-[#10302C] px-4 py-2.5 text-white"
